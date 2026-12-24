@@ -6,7 +6,7 @@ Lern-App für die Ausbildung zum Sanitätshelfer, aufgebaut wie eine Führersche
 - **Üben:** 30 Fragen mit sofortiger Auflösung. Falsch beantwortete Fragen kommen zuerst wieder. Auch nach Thema, nur Fehler oder nur markierte
 - **Prüfung:** 30 Fragen, 45 Minuten, Fehlerpunkte. Bestanden mit höchstens 10 Fehlerpunkten, aber nicht mit zwei falschen 5-Punkte-Fragen
 
-176 Fragen mit Mehrfachauswahl, Zahleneingabe und Bildern. Der Lernstand bleibt im Browser, es gibt kein Konto und keine Datenübertragung. Über HTTPS lässt sich die App auf dem Handy installieren und offline nutzen.
+217 Fragen mit Mehrfachauswahl, Zahleneingabe, Bildern, Videos und Tonaufnahmen. Der Lernstand bleibt im Browser, es gibt kein Konto und keine Datenübertragung. Über HTTPS lässt sich die App auf dem Handy installieren und offline nutzen.
 
 ## Starten
 
@@ -31,7 +31,7 @@ Die Reihenfolge ist: Kapitel, Fehlerpunkte (2–5), Frage, Antworten, Erklärung
 
 Die Texte und Fragen sind eigene Formulierungen auf Grundlage des Kursskripts „Ausbildung zum Sanitätshelfer“ (ADAC gelbhilft GmbH, Version 2, 2022). Das Skript selbst ist nicht enthalten. Dies ist kein Angebot des Herausgebers. Die App ersetzt keine Ausbildung und keine ärztliche Hilfe. Im Notfall 112.
 
-Medien von Wikimedia Commons, jeweils verkleinert:
+Medien von Wikimedia Commons, verkleinert oder umgewandelt:
 
 | Datei | Urheber | Lizenz |
 |---|---|---|
@@ -42,3 +42,23 @@ Medien von Wikimedia Commons, jeweils verkleinert:
 | `guedeltubus.jpg` | [Intersurgical Ltd](https://commons.wikimedia.org/wiki/File:One-piece_Guedel_Airways.jpg) | CC BY-SA 3.0 |
 | `pulsoximeter.jpg` | [Teutotechnik](https://commons.wikimedia.org/wiki/File:Fingerpulsoximeter.jpg) | CC BY-SA 3.0 |
 | `pupillen.jpg` | [Russavia](https://commons.wikimedia.org/wiki/File:Anisocoria.jpg) | CC BY 3.0 |
+| `sauerstoffmaske.jpg` | [James Heilman](https://commons.wikimedia.org/wiki/File:NRBer.JPG) | CC BY-SA 4.0 |
+| `sauerstoffbrille.jpg` | [James Heilman](https://commons.wikimedia.org/wiki/File:Nasalprongs.JPG) | CC BY-SA 4.0 |
+| `halskrause.jpg` | [Alexisrael](https://commons.wikimedia.org/wiki/File:Cervical_Collar_Emergency.jpg) | CC BY-SA 3.0 |
+| `quaddeln.jpg` | [James Heilman](https://commons.wikimedia.org/wiki/File:Hives2010.JPG) | CC BY-SA 3.0 |
+| `brandwunde.jpg` | [Westchaser](https://commons.wikimedia.org/wiki/File:Major-2nd-degree-burn.jpg) | gemeinfrei |
+| `zyanose.jpg` | [James Heilman](https://commons.wikimedia.org/wiki/File:Cynosis.JPG) | CC BY-SA 3.0 |
+| `recap.jpg` | [G. R. Doyle und J. A. McCutcheon](https://commons.wikimedia.org/wiki/File:Assess_capillary_refill.jpg) | CC BY 4.0 |
+| `halsvene.jpg` | [James Heilman](https://commons.wikimedia.org/wiki/File:Elevated_JVP.JPG) | CC BY-SA 3.0 |
+| `absaugpumpe.jpg` | [Massimiliano Mariani](https://commons.wikimedia.org/wiki/File:Absaugpumpe_von_Laerdal_im_blau-gelben_Corporate-Design.jpg) | CC BY-SA 3.0 |
+| `pneumothorax.jpg` | [BruceBlaus](https://commons.wikimedia.org/wiki/File:Blausen_0742_Pneumothorax.png) | CC BY 3.0, zugeschnitten |
+| `autoinjektor.jpg` | [Tokyogirl79](https://commons.wikimedia.org/wiki/File:Epi-Pen_2016.jpg) | CC BY-SA 4.0 |
+| `vernebler.jpg` | [James Heilman](https://commons.wikimedia.org/wiki/File:Nebulizer.JPG) | CC BY-SA 4.0 |
+| `manschette.jpg` | [ML5](https://commons.wikimedia.org/wiki/File:Sphygmomanometer%26Cuff.JPG) | gemeinfrei |
+| `stethoskop.jpg` | [Doc James](https://commons.wikimedia.org/wiki/File:StethoscopebyTarek.jpg) | CC BY-SA 4.0 |
+| `aedgeraet.jpg` | [おむこさん志望](https://commons.wikimedia.org/wiki/File:Medtronic_aed_training_kit.jpg) | CC BY 3.0 |
+| `beckenschlinge.mp4` | [James Heilman](https://commons.wikimedia.org/wiki/File:PelvicBinding.webm) | CC BY-SA 4.0 |
+| `tourniquet.mp4` (aufgehellt) | [Dctrzl](https://commons.wikimedia.org/wiki/File:SOF_Tactical_Tourniquet_application_ukr.webm) | CC BY 2.0 |
+| `giemen.mp3` | [James Heilman](https://commons.wikimedia.org/wiki/File:Wheeze2O.ogg) | CC BY-SA 3.0 |
+| `stridor.mp3` | [Natural Philo / James Heilman](https://commons.wikimedia.org/wiki/File:Stridor_NP_OGG_2.ogg) | CC BY-SA 3.0 |
+| `rasseln.mp3` | [James Heilman](https://commons.wikimedia.org/wiki/File:Crackles_pneumoniaO.ogg) | CC BY-SA 3.0 |

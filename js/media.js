@@ -6,10 +6,32 @@ const FOTOS = {
   'beatmungsbeutel': { alt: 'Medizinisches Gerät aus drei nummerierten Teilen', c: 'Pflegewiki-User Würfel, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Bag_valve_mask.jpg' },
   'guedeltubus': { alt: 'Mehrere gebogene Kunststoffröhrchen in verschiedenen Größen', c: 'Intersurgical Ltd, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:One-piece_Guedel_Airways.jpg' },
   'pupillen': { alt: 'Nahaufnahme eines Augenpaars', c: 'Russavia, CC BY 3.0', u: 'https://commons.wikimedia.org/wiki/File:Anisocoria.jpg' },
-  'pulsoximeter': { alt: 'Kleines Messgerät am Finger, Anzeige 65 und 99', c: 'Teutotechnik, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Fingerpulsoximeter.jpg' }
+  'pulsoximeter': { alt: 'Kleines Messgerät am Finger, Anzeige 65 und 99', c: 'Teutotechnik, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Fingerpulsoximeter.jpg' },
+  'sauerstoffmaske': { alt: 'Person mit einer Maske, an der ein Beutel hängt', c: 'James Heilman, CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:NRBer.JPG' },
+  'sauerstoffbrille': { alt: 'Person mit einem dünnen Schlauch unter der Nase', c: 'James Heilman, CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:Nasalprongs.JPG' },
+  'halskrause': { alt: 'Person auf einer Trage mit einem Hilfsmittel am Hals', c: 'Alexisrael, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Cervical_Collar_Emergency.jpg' },
+  'quaddeln': { alt: 'Nahaufnahme veränderter Haut', c: 'James Heilman, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Hives2010.JPG' },
+  'brandwunde': { alt: 'Verletzte Hand', c: 'Westchaser, gemeinfrei', u: 'https://commons.wikimedia.org/wiki/File:Major-2nd-degree-burn.jpg' },
+  'zyanose': { alt: 'Hand mit verfärbter Haut', c: 'James Heilman, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Cynosis.JPG' },
+  'recap': { alt: 'Untersuchung am Fuß einer Übungspuppe', c: 'G. R. Doyle und J. A. McCutcheon, CC BY 4.0', u: 'https://commons.wikimedia.org/wiki/File:Assess_capillary_refill.jpg' },
+  'halsvene': { alt: 'Hals eines Patienten, ein Pfeil zeigt auf eine Stelle', c: 'James Heilman, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Elevated_JVP.JPG' },
+  'absaugpumpe': { alt: 'Tragbares medizinisches Gerät mit Behälter und Schlauch', c: 'Massimiliano Mariani, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Absaugpumpe_von_Laerdal_im_blau-gelben_Corporate-Design.jpg' },
+  'pneumothorax': { alt: 'Zeichnung zweier Lungenflügel, einer ist kleiner', c: 'BruceBlaus, CC BY 3.0, zugeschnitten', u: 'https://commons.wikimedia.org/wiki/File:Blausen_0742_Pneumothorax.png' },
+  'autoinjektor': { alt: 'Gelber Stift mit oranger und blauer Kappe', c: 'Tokyogirl79, CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:Epi-Pen_2016.jpg' },
+  'vernebler': { alt: 'Person mit einer Maske, an der ein kleiner Behälter hängt', c: 'James Heilman, CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:Nebulizer.JPG' },
+  'manschette': { alt: 'Messgerät mit Stoffband, Schlauch und Zeigerinstrument', c: 'ML5, gemeinfrei', u: 'https://commons.wikimedia.org/wiki/File:Sphygmomanometer%26Cuff.JPG' },
+  'stethoskop': { alt: 'Medizinisches Instrument mit Schlauch und Ohrbügeln', c: 'Doc James, CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:StethoscopebyTarek.jpg' },
+  'aedgeraet': { alt: 'Gerät mit drei Tasten, darüber zwei Klebeflächen mit Kabel', c: 'おむこさん志望, CC BY 3.0', u: 'https://commons.wikimedia.org/wiki/File:Medtronic_aed_training_kit.jpg' }
 };
 const VIDEOS = {
-  'herzdruckmassage': { alt: 'Erklärvideo', c: 'Tagesschau (ARD), CC BY-SA 4.0, verkleinert', u: 'https://commons.wikimedia.org/wiki/File:So_funktioniert_die_Herzdruckmassage_%E2%80%93_kurzerkl%C3%A4rt.webm' }
+  'herzdruckmassage': { alt: 'Erklärvideo', c: 'Tagesschau (ARD), CC BY-SA 4.0, verkleinert', u: 'https://commons.wikimedia.org/wiki/File:So_funktioniert_die_Herzdruckmassage_%E2%80%93_kurzerkl%C3%A4rt.webm' },
+  'beckenschlinge': { alt: 'Video einer Maßnahme am Patienten, ohne Ton', c: 'James Heilman, CC BY-SA 4.0, verkleinert', u: 'https://commons.wikimedia.org/wiki/File:PelvicBinding.webm' },
+  'tourniquet': { alt: 'Video einer Maßnahme am Oberschenkel, ohne Ton', c: 'Dctrzl, CC BY 2.0, aufgehellt', u: 'https://commons.wikimedia.org/wiki/File:SOF_Tactical_Tourniquet_application_ukr.webm' }
+};
+const TOENE = {
+  'giemen': { c: 'James Heilman, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Wheeze2O.ogg' },
+  'stridor': { c: 'Natural Philo / James Heilman, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Stridor_NP_OGG_2.ogg' },
+  'rasseln': { c: 'James Heilman, CC BY-SA 3.0', u: 'https://commons.wikimedia.org/wiki/File:Crackles_pneumoniaO.ogg' }
 };
 
 const svg = (vb, alt, inner, cls = '') => `<svg class="ill ${cls}" viewBox="${vb}" role="img" aria-label="${alt}">${inner}</svg>`;
@@ -28,7 +50,9 @@ const POSEN = {
 };
 const POSE_ALT = 'Zeichnung einer gelagerten Person von der Seite';
 
-function ekg(hf) {
+function ekg(hf, arr) {
+  const beat = w => `h${w * .2}q${w * .05} -8 ${w * .1} 0h${w * .08}l2 5l3 -46l3 58l3 -17h${w * .52 - 11}`;
+  if (arr) { const f = [70, 42, 96, 56, 110, 46], d = 'M0 60' + [...f, ...f].map(w => beat(w) + `h${w * .1}`).join(''); return `<g class="lauf" style="--w:-420px;--t:4.4s"><path d="${d}" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linejoin="round"/></g>`; }
   const w = Math.max(44, Math.min(150, 6600 / hf)); let d = 'M0 60', x = 0;
   while (x < 420) { d += `h${w * .2}q${w * .05} -8 ${w * .1} 0h${w * .08}l${w * .03} 5l${w * .05} -46l${w * .05} 58l${w * .04} -17h${w * .12}q${w * .08} -14 ${w * .16} 0h${w * .17}`; x += w; }
   return `<g class="lauf" style="--w:${-w}px;--t:${(60 / hf).toFixed(2)}s"><path d="${d}" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linejoin="round"/></g>`;
@@ -36,7 +60,7 @@ function ekg(hf) {
 function monitor(o) {
   const feld = (x, y, l, v, e, c) => `<text x="${x}" y="${y}" font-size="13" fill="${c}">${l} <tspan opacity=".75">${e}</tspan></text><text x="${x}" y="${y + 38}" font-size="38" font-weight="700" fill="${c}">${v}</text>`;
   return svg('0 0 400 240', `Patientenmonitor: Herzfrequenz ${o.hf}, Blutdruck ${o.rr}, Sauerstoffsättigung ${o.spo2} Prozent, Atemfrequenz ${o.af}`,
-    `<rect width="400" height="240" rx="12" fill="#0b1512"/><clipPath id="mc"><rect x="12" y="8" width="376" height="86"/></clipPath><path d="M12 32H388M12 60H388M12 88H388" stroke="#17332a"/><g clip-path="url(#mc)"><g transform="translate(12 4)">${ekg(+o.hf)}</g></g>
+    `<rect width="400" height="240" rx="12" fill="#0b1512"/><clipPath id="mc"><rect x="12" y="8" width="376" height="86"/></clipPath><path d="M12 32H388M12 60H388M12 88H388" stroke="#17332a"/><g clip-path="url(#mc)"><g transform="translate(12 4)">${ekg(+o.hf, o.rh === 'arr')}</g></g>
     <path d="M12 102H388M200 102V232M12 168H388" stroke="#24453a"/>` +
     feld(20, 120, 'HF', o.hf, '/min', '#3ddc84') + feld(214, 120, 'RR', o.rr, 'mmHg', '#ff8f7a') + feld(20, 186, 'SpO₂', o.spo2, '%', '#6cc8ff') + feld(214, 186, 'AF', o.af, '/min', '#ffd84d'), 'geraet');
 }
@@ -50,6 +74,18 @@ function koerper(marken, alt) {
 const mk = (x, y, tx, t, anker) => `<path class="ml" d="M${x} ${y}L${tx + (anker === 'end' ? 4 : -4)} ${y}"/><circle class="mp" cx="${x}" cy="${y}" r="5"/><text class="mt" x="${tx}" y="${y + 5}" text-anchor="${anker}">${t}</text>`;
 
 const ZEICHNUNG = {
+  posen: a => `<div class="paar vier">${a.split(',').map((p, i) => `<figure>${ZEICHNUNG.pose(p)}<figcaption>Bild ${'ABCD'[i]}</figcaption></figure>`).join('')}</div>`,
+  atmung: a => svg('0 0 400 240', 'Animierte Person im Liegen, daneben eine Uhr mit Sekundenzeiger', boden(206) + kopf(62, 182) + L('M210 190H340', 18) +
+    `<path class="pf" d="M88 200V178Q150 150 216 180V200Z">${+a ? `<animate attributeName="d" dur="${60 / a}s" repeatCount="indefinite" values="M88 200V178Q150 158 216 180V200Z;M88 200V176Q150 116 216 180V200Z;M88 200V178Q150 158 216 180V200Z" keyTimes="0;.4;1"/>` : ''}</path>` +
+    `<circle cx="320" cy="66" r="48" class="ha"/><path d="M320 24v9M320 99v9M278 66h9M353 66h9" class="ml"/><path d="M320 66V30" stroke="#c4242b" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 320 66" to="360 320 66" dur="60s" repeatCount="indefinite"/></path><circle cx="320" cy="66" r="5" fill="#c4242b"/>`),
+  flaeche: a => { const v = a.split(','), c = t => v.includes(t) ? 'fill="#c4242b" stroke="#c4242b"' : 'class="kf"'; return svg('0 0 400 330', 'Körper von vorn mit rot markierten Flächen', `<g stroke-linecap="round"><circle ${c('kopf')} cx="200" cy="36" r="24"/><path ${c('rumpf')} d="M164 72H236L230 186H170Z" stroke-width="16" stroke-linejoin="round"/><path ${c('armr')} d="M144 82L118 184" stroke-width="22"/><path ${c('arml')} d="M256 82L282 184" stroke-width="22"/><path ${c('beinr')} d="M183 212L178 312" stroke-width="28"/><path ${c('beinl')} d="M217 212L222 312" stroke-width="28"/></g>`); },
+  schmerzort: () => koerper(`<g fill="#c4242b"><circle cx="200" cy="100" r="26" opacity=".35"/><circle cx="200" cy="100" r="15"/><path d="M212 94L252 94L272 176" fill="none" stroke="#c4242b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="M204 88L208 54" stroke="#c4242b" stroke-width="7" stroke-linecap="round" opacity=".75"/></g>`, 'Körper mit rot markiertem Schmerzbereich'),
+  gesicht: () => svg('0 0 400 240', 'Gezeichnetes Gesicht von vorn', `<path d="M124 100Q124 20 200 20T276 100Q276 226 200 226T124 100Z" fill="#e9c3a6" stroke="#26332e" stroke-width="4"/><path d="M122 96Q126 10 200 12T278 96Q262 50 200 52T122 96Z" fill="#5a4636"/><g fill="#fff" stroke="#26332e" stroke-width="3"><path d="M150 104q17 -16 34 0q-17 14 -34 0Z"/><path d="M218 110q16 -7 34 2q-17 9 -34 -2Z"/></g><circle cx="167" cy="103" r="6" fill="#26332e"/><circle cx="235" cy="111" r="4.5" fill="#26332e"/><g fill="none" stroke="#26332e" stroke-width="4" stroke-linecap="round"><path d="M148 86q18 -10 36 0M216 94q18 -4 38 4M200 112v36q-6 6 -12 2M158 170Q180 188 204 180Q226 176 240 200"/></g>`),
+  krampf: () => svg('0 0 400 230', 'Animierte Person am Boden, daneben ein Tisch', boden(206) + `<g class="krampf">${kopf(82, 184)}${L('M116 188H214', 26)}</g><g class="krampf k2">${L('M222 188L276 160L330 194', 18)}${L('M126 176L160 140L186 158', 10, 'p2')}</g><path d="M14 96H56M20 96V206M50 96V206" class="tisch"/>`),
+  hdmfalsch: () => svg('0 0 400 240', 'Animierte Zeichnung einer Maßnahme mit zwei Personen', boden(216) + kopf(60, 194, 17) + L('M94 198H214', 26) + L('M222 200H350', 18) +
+    `<g transform="translate(-20 0)">${kopf(150, 60, 17, 'hf')}${L('M162 88L236 124', 26, 'h')}<path class="h" stroke-width="11" d="M158 96L196 140L150 182">${'<animate attributeName="d" dur="1.1s" repeatCount="indefinite" values="M158 96L196 140L150 182;M158 96L182 142L150 188;M158 96L196 140L150 182"/>'}</path>${L('M240 132L212 206H262', 18, 'h')}</g>`),
+  oberbauch: () => svg('0 0 400 240', 'Animierte Zeichnung einer Maßnahme mit zwei Personen', boden(226) + kopf(214, 34, 17, 'hf') + L('M218 66L222 136', 26, 'h') + L('M218 146L206 216M226 146L246 216', 16, 'h') +
+    kopf(160, 48) + L('M166 80L184 142', 26) + L('M184 152L172 216M190 152L196 216', 16) + L('M160 86L134 116L140 146', 9, 'p2') + `<g class="stoss">${L('M212 74L198 124L160 118', 11, 'h')}</g>`),
   pose: a => svg('0 0 400 230', POSE_ALT, POSEN[a]()),
   monitor: a => monitor(Object.fromEntries(a.split(',').map(x => x.split('=')))),
   pupillen: a => { const [l, r] = { eng: [6, 6], weit: [29, 29], aniso: [28, 9], licht: [21, 21] }[a]; return svg('0 0 400 210', 'Zeichnung zweier Augen', `<rect width="400" height="210" rx="12" fill="#e9d3c2"/>` + auge(108, l, a === 'licht') + auge(292, r, a === 'licht')); },
@@ -77,6 +113,7 @@ function media(m) {
   const i = m.indexOf(':'), art = i < 0 ? m : m.slice(0, i), arg = i < 0 ? '' : m.slice(i + 1);
   if (art === 'foto') return foto(arg) + quelleHtml(FOTOS[arg]);
   if (art === 'video') return `<video src="media/${arg}.mp4#t=0.1" controls playsinline preload="metadata" aria-label="${VIDEOS[arg].alt}"></video>` + quelleHtml(VIDEOS[arg]);
-  if (art === 'paar') { const [a, b] = arg.split(','); return `<div class="paar"><figure>${foto(a)}<figcaption>Bild A</figcaption></figure><figure>${foto(b)}<figcaption>Bild B</figcaption></figure></div>` + quelleHtml(FOTOS[a]); }
+  if (art === 'ton') return `<div class="ton"><span>Tonaufnahme anhören</span><audio src="media/${arg}.mp3" controls preload="metadata"></audio></div>` + quelleHtml(TOENE[arg]);
+  if (art === 'paar') { const [a, b] = arg.split(','); return `<div class="paar"><figure>${foto(a)}<figcaption>Bild A</figcaption></figure><figure>${foto(b)}<figcaption>Bild B</figcaption></figure></div>` + quelleHtml(FOTOS[a]) + (FOTOS[b].u !== FOTOS[a].u ? quelleHtml(FOTOS[b]) : ''); }
   return ZEICHNUNG[art](arg);
 }

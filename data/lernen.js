@@ -20,7 +20,7 @@ const KAPITEL = [
    ['D','Disability<br>Neurologie','Pupillen, Blutzucker, Bewusstsein (GCS), Vergiftung','Ursache behandeln, z. B. Glukose'],
    ['E','Exposure<br>Ganzer Körper','Entkleiden, Bodycheck von Kopf bis Fuß','Vor Auskühlung schützen']]},
   extra:`<h3>Wann gilt xABCDE?</h3><p>Das kleine <b>x</b> steht für <i>exsanguination</i>, also Verbluten. Siehst du eine starke, unkontrollierte Blutung, stoppst du sie <b>vor A</b>: Ein freier Atemweg nützt nichts, wenn der Patient dabei verblutet. Mittel sind Druck mit der Hand, Druckverband, Tourniquet und Beckenschlinge.</p>
-  <h3>Und danach?</h3><p>Es folgt eine kurze Befragung nach SAMPLER und OPQRST. Bei kritischen Patienten wiederholst du ABCDE regelmäßig (<b>Reevaluation</b>). So merkst du früh, wenn der Druckverband nicht hält oder der GCS sinkt. Auch die Übergabe gliederst du nach ABCDE.</p>`,
+  <h3>Und danach?</h3><p>Es folgt eine kurze Befragung nach SAMPLER und OPQRST. Bei kritischen Patienten wiederholst du ABCDE regelmäßig (<b>Reevaluation</b>). So merkst du früh, wenn der Druckverband nicht hält oder der GCS sinkt. Auch die Übergabe gliederst du nach ABCDE.</p><h3>Tourniquet anlegen</h3>{{video:tourniquet}}`,
   merke:'Ein EKG ist sinnvoll, darf aber den Transport eines kritischen Patienten nie verzögern.', m:'tourniquet' },
 
 { id:'anamnese', g:'grund', t:'Patienten befragen: SAMPLER und OPQRST', kurz:'Zwei Merkwörter, damit du keine wichtige Frage vergisst.', quelle:'4, 7–8',
@@ -102,7 +102,7 @@ const KAPITEL = [
   sym:['Atemnot','inspiratorischer Stridor (Pfeifen beim Einatmen)','Erregung, Angst, Panik','Zyanose'],
   ablauf:['Fragen: „Sind Sie am Ersticken?“','Zum Husten auffordern','Bis zu 5 Schläge zwischen die Schulterblätter','Im Wechsel mit 5 Oberbauchkompressionen'],
   extra:`<h3>Es hat geklappt</h3><p>Trotzdem Notruf. Atemerleichternd sitzen lassen, Frischluft, enge Kleidung öffnen, ABCDE und SAMPLER, O₂ über Maske 6–12 l.</p>
-  <h3>Der Patient wird bewusstlos</h3><p>Rückenlage, <b>Mundraum inspizieren</b>, Atemwege freimachen, 10 Sekunden Atemkontrolle. Keine normale Atmung: Notruf und Herz-Lungen-Wiederbelebung. Im Team schaut der Helfer am Kopf <b>nach jeweils 30 Druckmassagen</b> erneut in den Mund.</p>`,
+  <h3>Der Patient wird bewusstlos</h3><p>Rückenlage, <b>Mundraum inspizieren</b>, Atemwege freimachen, 10 Sekunden Atemkontrolle. Keine normale Atmung: Notruf und Herz-Lungen-Wiederbelebung. Im Team schaut der Helfer am Kopf <b>nach jeweils 30 Druckmassagen</b> erneut in den Mund.</p><h3>Oberbauchkompression</h3>{{oberbauch}}`,
   hinweis:'Ergänzung: Nach Oberbauchkompressionen gehört der Patient immer in ärztliche Kontrolle, weil innere Organe verletzt sein können. Bei Säuglingen werden sie nicht angewendet.', m:'bolus' },
 
 { id:'herz', g:'innere', t:'Herzinfarkt', kurz:'Druck auf der Brust, Todesangst, kalter Schweiß.', quelle:'17',
@@ -125,12 +125,13 @@ const KAPITEL = [
   sym:['Atemnot','exspiratorischer Stridor','Einsatz der Atemhilfsmuskulatur','Angst, Panik','Zyanose'],
   basis:['Atemerleichternde Sitzposition','Lippenbremse anleiten','Frischluft, dabei auf Allergene achten','Auslöser entfernen','beim eigenen Spray helfen','ABCDE, SAMPLER'], erw:['O₂ über Maske 6 l','Verneblermaske vorbereiten','Infusion vorbereiten, langsam infundieren'],
   extra:`<h3>Was macht die Lippenbremse?</h3><p>Der Patient atmet langsam gegen locker geschlossene Lippen aus. Der Druck hält die Bronchien offen, und verbrauchte Luft kann entweichen.</p>
-  <h3>Zwei Geräusche unterscheiden</h3><p><b>In</b>spiratorisch, beim Einatmen: Engstelle <b>oben</b>, z. B. Fremdkörper oder allergische Schwellung. <b>Ex</b>spiratorisch, beim Ausatmen: Engstelle <b>unten</b> in den Bronchien, z. B. Asthma.</p>`, m:'lunge' },
+  <h3>Zwei Geräusche unterscheiden</h3><p><b>In</b>spiratorisch, beim Einatmen: Engstelle <b>oben</b>, z. B. Fremdkörper oder allergische Schwellung. <b>Ex</b>spiratorisch, beim Ausatmen: Engstelle <b>unten</b> in den Bronchien, z. B. Asthma.</p>{{ton:giemen}}<p class="klein">So klingt Giemen, das Pfeifen bei verengten Bronchien.</p>{{ton:stridor}}<p class="klein">Zum Vergleich: Stridor bei einer Engstelle in den oberen Atemwegen.</p>`, m:'lunge' },
 
 { id:'oedem', g:'innere', t:'Lungenödem', kurz:'Flüssigkeit in der Lunge, oft durch ein schwaches Herz.', quelle:'20',
   text:`<p>Pumpt das linke Herz zu schwach, staut sich Blut in die Lunge zurück. Flüssigkeit tritt in die Lungenbläschen, der Patient „ertrinkt innerlich“. Du hörst es oft schon ohne Stethoskop <b>rasseln</b>.</p>`,
   sym:['Atemnot','rasselndes Atemgeräusch','blutiger, schaumiger Auswurf','blass, Zyanose','Angst, Panik','Schocksymptomatik'],
   basis:['Aufrechte, atemerleichternde Sitzposition','Beruhigen','ABCDE, SAMPLER'], erw:['O₂ über Maske 12–15 l','Absaugbereitschaft','Infusion vorbereiten, nur langsam infundieren'],
+  extra:`<h3>So klingen Rasselgeräusche</h3>{{ton:rasseln}}<p class="klein">Aufnahme bei einer Lungenentzündung. Feuchtes Rasseln entsteht durch Flüssigkeit in der Lunge.</p>`,
   achtung:'Nie flach oder mit erhöhten Beinen lagern. Mehr Blut in der Lunge verschlimmert das Ödem.', m:'pose:sitz' },
 
 { id:'allergie', g:'innere', t:'Allergischer Schock', kurz:'Das Immunsystem überreagiert, Gefäße werden weit, Atemwege schwellen zu.', quelle:'21',
@@ -175,6 +176,7 @@ const KAPITEL = [
   text:`<p>Gebrochene Rippen können die Lunge anstechen. Gelangt Luft in den Raum zwischen Lunge und Brustwand, fällt die Lunge zusammen (Pneumothorax). Dann hörst du auf dieser Seite <b>kein oder ein schwaches Atemgeräusch</b>.</p>`,
   sym:['Schmerzen beim Atmen, Atemstörung','fehlendes oder schwaches Atemgeräusch','abnorme, atemabhängige Bewegungen','Wunden, Auswurf','Zyanose, Schocksymptomatik','Bewusstseinseintrübung'],
   basis:['Atemerleichternde Sitzposition','bei Polytrauma: immobilisieren, flach lagern','Oberkörper entkleiden, Bodycheck','Frischluft, Wunden versorgen','ABCDE, SAMPLER'], erw:['O₂ über Maske 12–15 l','1–2 Infusionen vorbereiten, Tempo nach RR'],
+  extra:`{{foto:pneumothorax}}<p class="klein">Links im Bild die gesunde, rechts die zusammengefallene Lunge.</p>`,
   merke:'Ohne freien Oberkörper übersiehst du die Verletzung.' },
 
 { id:'abdomen', g:'trauma', t:'Abdominaltrauma', kurz:'Der Bauch kann mehrere Liter Blut verstecken.', quelle:'26',
@@ -186,7 +188,7 @@ const KAPITEL = [
 { id:'poly', g:'trauma', t:'Polytrauma', kurz:'Mehrere Verletzungen, mindestens eine oder alle zusammen lebensbedrohlich.', quelle:'29',
   text:`<p>Nach Tscherne ist ein Polytrauma die <b>gleichzeitige</b> Verletzung mehrerer Körperregionen, wobei mindestens eine Verletzung <b>oder die Kombination</b> lebensbedrohlich ist. Zwei gebrochene Finger sind also kein Polytrauma.</p>`,
   ablauf:['Lebensbedrohliche Blutung: zuerst stillen','A: Atemwege, HWS-Immobilisation, Absaugbereitschaft','B: Atmung beurteilen, abhören, SpO₂, O₂-Gabe','C: Radialispuls, Blutungen, HF/RR, venöser Zugang','D: Neurologischer Status, BZ, Pupillen','E: Entkleiden, Bodycheck, Wärmeerhalt, Frakturen ruhigstellen'],
-  extra:`<p>Am Ende entscheidest du: <b>kritisch oder nicht kritisch?</b> Danach läuft das Monitoring weiter, und erst wenn Zeit ist, folgt eine gründliche SAMPLER-Anamnese.</p>`,
+  extra:`<p>Am Ende entscheidest du: <b>kritisch oder nicht kritisch?</b> Danach läuft das Monitoring weiter, und erst wenn Zeit ist, folgt eine gründliche SAMPLER-Anamnese.</p><h3>Beckenschlinge</h3><p>Ein gebrochenes Becken kann bis zu 5 Liter Blut verlieren. Die Schlinge drückt es zusammen und bremst die Blutung.</p>{{video:beckenschlinge}}`,
   merke:'Jedes Problem wird sofort behandelt. Erst dann kommt der nächste Buchstabe.', m:'monitor:hf=128,rr=82/50,spo2=90,af=26' },
 
 { id:'klemm', g:'trauma', t:'Eingeklemmte Person im Fahrzeug', kurz:'Zwei Fragen entscheiden: Reagiert die Person? Ist der Radialispuls gut tastbar?', quelle:'30',

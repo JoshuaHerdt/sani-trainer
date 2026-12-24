@@ -39,7 +39,7 @@ function lernen() {
 const liste = (t, l) => l ? `<div><h3>${t}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
 const tabelle = t => t ? `<div class="tab"><table><thead><tr>${t.kopf.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map(z => `<tr>${z.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
 const box = (t, x, c = '') => x ? `<div class="box ${c}"><b>${t}</b>${x}</div>` : '';
-const fuelle = h => (h || '').replace(/\{\{foto:([\w-]+)\}\}/g, (_, n) => foto(n) + quelleHtml(FOTOS[n])).replace(/\{\{(\w+)\}\}/g, (_, n) => `<div class="bildfeld">${media(n)}</div>`);
+const fuelle = h => (h || '').replace(/\{\{foto:([\w-]+)\}\}/g, (_, n) => foto(n) + quelleHtml(FOTOS[n])).replace(/\{\{([\w:-]+)\}\}/g, (_, n) => `<div class="bildfeld">${media(n)}</div>`);
 
 function lektion(id) {
   const k = KAP[id]; if (!k) return lernen();
@@ -66,7 +66,7 @@ const offen = () => laufend() ? `<div class="box gelb"><b>${S.sitzung.art === 'p
 function ueben() {
   const f = fehlerFragen(), m = FRAGEN.filter(q => S.merk.includes(q.id));
   app.innerHTML = `<h1>Üben</h1><p class="leise">Nach jeder Frage siehst du sofort die Lösung mit Erklärung. Fragen, die du zuletzt falsch hattest, kommen zuerst wieder.</p>${offen()}
-    <div class="reihe"><button class="kn" id="u30">30 Fragen starten</button><button class="kn z" id="uf" ${f.length ? '' : 'disabled'}>Meine Fehler (${f.length})</button><button class="kn z" id="um" ${m.length ? '' : 'disabled'}>Markierte (${m.length})</button></div>
+    <div class="reihe"><button class="kn" id="u30">30 Fragen starten</button><button class="kn z" id="uf" ${f.length ? '' : 'disabled'}>Meine Fehler (${f.length})</button><button class="kn z" id="um" ${m.length ? '' : 'disabled'}>Markierte (${m.length})</button><button class="kn z" id="ub">Nur Bild, Video und Ton (${FRAGEN.filter(q => q.m).length})</button></div>
     <h2 style="margin-top:2.2rem">Themen auswählen</h2><p class="leise">Ohne Auswahl kommen Fragen aus allen Themen.</p>
     <ul class="wahl">${KAPITEL.map(k => `<li><label><input type="checkbox" value="${k.id}"><span>${k.t} <span class="leise klein">(${fragenVon(k.id).length})</span></span></label></li>`).join('')}</ul>`;
   const wahl = () => [...app.querySelectorAll('.wahl input:checked')].map(x => x.value), knopf = document.getElementById('u30');
@@ -74,6 +74,7 @@ function ueben() {
   app.querySelector('.wahl').onchange = () => knopf.textContent = `${Math.min(30, pool().length)} Fragen starten`;
   knopf.onclick = () => beginne('uebung', waehleUebung(pool(), S.stat));
   document.getElementById('uf').onclick = () => beginne('uebung', mische(fehlerFragen()).slice(0, 30));
+  document.getElementById('ub').onclick = () => beginne('uebung', waehleUebung(pool().filter(q => q.m), S.stat));
   document.getElementById('um').onclick = () => beginne('uebung', mische(m).slice(0, 30));
 }
 
@@ -88,10 +89,16 @@ function pruefung() {
 }
 
 /* ---------- Quiz ---------- */
+/* Antworten mischen, außer bei "Bild A, Bild B ...": dort alphabetisch */
+function folgeFuer(q) {
+  if (!Array.isArray(q.a)) return [];
+  const i = q.a.map((_, x) => x);
+  return q.a.some(x => /^.Bild [A-D]$/.test(x)) ? i.sort((a, b) => q.a[a].slice(1).localeCompare(q.a[b].slice(1), 'de')) : mische(i);
+}
 function beginne(art, fragen) {
   if (!fragen.length) return;
   if (laufend() && Object.values(S.sitzung.antw).some(beantwortet) && !confirm('Die laufende Runde wird verworfen. Neu beginnen?')) return;
-  S.sitzung = { art, ids: fragen.map(q => q.id), folge: fragen.map(q => Array.isArray(q.a) ? mische(q.a.map((_, i) => i)) : []), antw: {}, geprueft: {}, i: 0, bis: art === 'pruefung' ? Date.now() + REGELN.minuten * 60000 : null, ende: null };
+  S.sitzung = { art, ids: fragen.map(q => q.id), folge: fragen.map(q => folgeFuer(q)), antw: {}, geprueft: {}, i: 0, bis: art === 'pruefung' ? Date.now() + REGELN.minuten * 60000 : null, ende: null };
   sichern(); location.hash === '#/quiz' ? zeige() : location.hash = '#/quiz';
 }
 let uhr;
@@ -160,9 +167,9 @@ function ergebnis() {
 
 /* ---------- Info ---------- */
 function info() {
-  const bilder = [...Object.values(FOTOS), ...Object.values(VIDEOS)];
+  const bilder = [...Object.values(FOTOS), ...Object.values(VIDEOS), ...Object.values(TOENE)];
   app.innerHTML = `<article class="lektion"><h1>Quellen und Lernstand</h1><h2>Inhalte</h2><p>Die Lerntexte und Fragen sind eigene Formulierungen auf Grundlage des Kursskripts „Ausbildung zum Sanitätshelfer“ (ADAC gelbhilft GmbH, Version 2, 2022). Die App ist kein Angebot des Herausgebers. Wo Inhalte ergänzt sind oder abweichen, steht es im Kapitel.</p>
-    <h2>Bilder und Video</h2><p>Zeichnungen und Animationen sind eigens für die App erstellt. Fotos und Video stammen von Wikimedia Commons:</p><ul>${bilder.map(b => `<li><a href="${b.u}" target="_blank" rel="noopener">${b.c}</a></li>`).join('')}</ul>
+    <h2>Bilder, Videos und Töne</h2><p>Zeichnungen und Animationen sind eigens für die App erstellt. Fotos, Videos und Tonaufnahmen stammen von Wikimedia Commons:</p><ul>${bilder.map(b => `<li><a href="${b.u}" target="_blank" rel="noopener">${b.c}</a></li>`).join('')}</ul>
     <h2>Lernstand</h2><p>Der Lernstand liegt nur in diesem Browser. Zurücksetzen löscht Antworten, Markierungen und Prüfungen endgültig.</p><button class="kn rot" id="rs">Lernstand zurücksetzen</button></article>`;
   document.getElementById('rs').onclick = () => { if (confirm('Gesamten Lernstand endgültig löschen?')) { S = LEER(); sichern(); location.hash = '#/'; } };
 }
