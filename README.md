@@ -1,0 +1,44 @@
+# Sani-Trainer
+
+Lern-App für die Ausbildung zum Sanitätshelfer, aufgebaut wie eine Führerschein-Lern-App.
+
+- **Lernen:** 29 Kapitel, einfach erklärt, mit Zeichnungen, Animationen, Fotos und Video
+- **Üben:** 30 Fragen mit sofortiger Auflösung. Falsch beantwortete Fragen kommen zuerst wieder. Auch nach Thema, nur Fehler oder nur markierte
+- **Prüfung:** 30 Fragen, 45 Minuten, Fehlerpunkte. Bestanden mit höchstens 10 Fehlerpunkten, aber nicht mit zwei falschen 5-Punkte-Fragen
+
+176 Fragen mit Mehrfachauswahl, Zahleneingabe und Bildern. Der Lernstand bleibt im Browser, es gibt kein Konto und keine Datenübertragung. Über HTTPS lässt sich die App auf dem Handy installieren und offline nutzen.
+
+## Starten
+
+`index.html` im Browser öffnen. Es gibt keinen Build-Schritt und keine Abhängigkeiten.
+
+## Mit GitHub Pages veröffentlichen
+
+Im Repository unter **Settings → Pages** als Quelle „Deploy from a branch“, Branch `main`, Ordner `/ (root)` wählen.
+
+## Fragen ergänzen
+
+In `data/fragen.js` eine Zeile hinzufügen:
+
+```js
+F('schock', 5, 'Fragetext?', ['+richtig', '-falsch', '-falsch'], 'Erklärung', 'pose:schock');
+F('neuro', 4, 'Zahlenfrage?', { zahl: 15, einheit: 'Punkte' }, 'Erklärung');
+```
+
+Die Reihenfolge ist: Kapitel, Fehlerpunkte (2–5), Frage, Antworten, Erklärung, Medium (freiwillig). Lerntexte stehen in `data/lernen.js`, Zeichnungen in `js/media.js`. Prüfen mit `node test/test.js`.
+
+## Hinweise und Quellen
+
+Die Texte und Fragen sind eigene Formulierungen auf Grundlage des Kursskripts „Ausbildung zum Sanitätshelfer“ (ADAC gelbhilft GmbH, Version 2, 2022). Das Skript selbst ist nicht enthalten. Dies ist kein Angebot des Herausgebers. Die App ersetzt keine Ausbildung und keine ärztliche Hilfe. Im Notfall 112.
+
+Medien von Wikimedia Commons, jeweils verkleinert:
+
+| Datei | Urheber | Lizenz |
+|---|---|---|
+| `herzdruckmassage.mp4` | [Tagesschau (ARD)](https://commons.wikimedia.org/wiki/File:So_funktioniert_die_Herzdruckmassage_%E2%80%93_kurzerkl%C3%A4rt.webm) | CC BY-SA 4.0 |
+| `atemweg-zu.jpg` | [Dr. Lorimer](https://commons.wikimedia.org/wiki/File:Airway_closed_in_an_unconscious_patient_because_the_head_inflexed_forward.jpg) | CC BY-SA 4.0 |
+| `atemweg-offen.jpg` | [Dr. Lorimer](https://commons.wikimedia.org/wiki/File:Airway_open_in_an_unconscious_patient_because_the_head_is_flexed.jpg) | CC BY-SA 4.0 |
+| `beatmungsbeutel.jpg` | [Pflegewiki-User Würfel](https://commons.wikimedia.org/wiki/File:Bag_valve_mask.jpg) | CC BY-SA 3.0 |
+| `guedeltubus.jpg` | [Intersurgical Ltd](https://commons.wikimedia.org/wiki/File:One-piece_Guedel_Airways.jpg) | CC BY-SA 3.0 |
+| `pulsoximeter.jpg` | [Teutotechnik](https://commons.wikimedia.org/wiki/File:Fingerpulsoximeter.jpg) | CC BY-SA 3.0 |
+| `pupillen.jpg` | [Russavia](https://commons.wikimedia.org/wiki/File:Anisocoria.jpg) | CC BY 3.0 |
