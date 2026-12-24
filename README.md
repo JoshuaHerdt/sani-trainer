@@ -3,7 +3,7 @@
 Lern-App für die Ausbildung zum Sanitätshelfer, aufgebaut wie eine Führerschein-Lern-App.
 
 - **Lernen:** 29 Kapitel, einfach erklärt, mit Zeichnungen, Animationen, Fotos und Video
-- **Üben:** 30 Fragen mit sofortiger Auflösung. Falsch beantwortete Fragen kommen zuerst wieder. Auch nach Thema, nur Fehler oder nur markierte
+- **Üben:** 30 Fragen mit sofortiger Auflösung. Jede Frage hat eine Stufe von 0 bis 5: Richtige kommen erst nach 1, 3, 7, 14 und 30 Tagen wieder, falsche sofort. Dazu gibt es Lernpunkte und Level. Auch nach Thema, nur Fehler oder nur markierte
 - **Fallbeispiele:** fünf Einsätze mit Entscheidungen, Folgen und Nachbesprechung (`data/faelle.js`)
 - **Prüfung:** 30 Fragen, 45 Minuten, Fehlerpunkte. Bestanden mit höchstens 10 Fehlerpunkten, aber nicht mit zwei falschen 5-Punkte-Fragen
 
@@ -63,3 +63,7 @@ Medien von Wikimedia Commons, verkleinert oder umgewandelt:
 | `giemen.mp3` | [James Heilman](https://commons.wikimedia.org/wiki/File:Wheeze2O.ogg) | CC BY-SA 3.0 |
 | `stridor.mp3` | [Natural Philo / James Heilman](https://commons.wikimedia.org/wiki/File:Stridor_NP_OGG_2.ogg) | CC BY-SA 3.0 |
 | `rasseln.mp3` | [James Heilman](https://commons.wikimedia.org/wiki/File:Crackles_pneumoniaO.ogg) | CC BY-SA 3.0 |
+
+## 3D-Motive
+
+Die Motive in `media/motiv/` sind mit three.js modelliert und gerendert, der Quelltext der Szenen liegt in `werkzeug/motive.js`. Die App selbst braucht three.js nicht.

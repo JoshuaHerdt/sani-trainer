@@ -25,6 +25,18 @@ assert(erg()); assert(erg(5)); assert(erg(4, 4, 2)); assert(!erg(5, 5)); assert(
 // Auswahl
 for (let i = 0; i < 300; i++) { const p = L.waehlePruefung(FRAGEN), je = {}; p.forEach(q => je[q.k] = (je[q.k] || 0) + 1);
   assert.equal(p.length, 30); assert.equal(new Set(p).size, 30); assert.equal(Object.keys(je).length, KAPITEL.length); assert(Math.max(...Object.values(je)) <= 2); }
-const st = {}; FRAGEN.slice(0, 5).forEach(q => st[q.id] = { serie: 0 }); FRAGEN.slice(5, 100).forEach(q => st[q.id] = { serie: 3 });
-const u = L.waehleUebung(FRAGEN, st); assert.equal(u.length, 30); assert(FRAGEN.slice(0, 5).every(q => u.includes(q)), 'Fehler zuerst'); assert(!FRAGEN.slice(5, 100).some(q => u.includes(q)), 'Sichere zuletzt');
+// Punktesystem
+const T = new Date(2026, 9, 24, 15).getTime(), tag = n => new Date(2026, 9, 24 + n, 9).getTime(), q0 = FRAGEN[0], s0 = {};  // Zeitraum enthält die Zeitumstellung
+assert.equal(L.lage(s0[q0.id], T), 'neu');
+let e = L.werte(s0, q0, true, T); assert.deepEqual([e.plus, e.st, L.lage(s0[q0.id], T)], [q0.p, 1, 'spaeter']);
+e = L.werte(s0, q0, true, T); assert.deepEqual([e.plus, e.st], [1, 1], 'zu früh: keine neue Stufe');
+let d = 1; assert.equal(L.lage(s0[q0.id], tag(d)), 'faellig');
+for (const [st, t] of [[2, 3], [3, 7], [4, 14], [5, 30], [5, 30]]) { e = L.werte(s0, q0, true, tag(d)); assert.equal(e.st, st); assert.equal(L.lage(s0[q0.id], tag(d + t - 1)), 'spaeter'); d += t; assert.equal(L.lage(s0[q0.id], tag(d)), 'faellig'); }
+e = L.werte(s0, q0, false, tag(d)); assert.deepEqual([e.plus, e.st, L.lage(s0[q0.id], tag(d))], [0, 0, 'falsch']);
+const alt = { [q0.id]: { r: 3, f: 1, serie: 2 }, [FRAGEN[1].id]: { r: 0, f: 1, serie: 0 } }; assert.equal(L.uebernimm(alt, FRAGEN, T), 3 * q0.p); assert.equal(alt[q0.id].st, 2); assert.equal(L.lage(alt[FRAGEN[1].id], T), 'falsch');
+assert.deepEqual([0, 99, 100, 299, 300].map(p => L.level(p).n), [1, 1, 2, 2, 3]);
+// Übungsauswahl
+const stand = (f, d, sp) => { const o = {}; FRAGEN.forEach((q, i) => { if (i < f) o[q.id] = { st: 0, due: 0 }; else if (i < f + d) o[q.id] = { st: 2, due: T - 1 }; else if (i < f + d + sp) o[q.id] = { st: 3, due: T + i * 1e6 }; }); return o; };
+const arten = o => { const u = L.waehleUebung(FRAGEN, o, 30, T), a = { falsch: 0, faellig: 0, neu: 0, spaeter: 0 }; assert.equal(new Set(u).size, 30); u.forEach(q => a[L.lage(o[q.id], T)]++); return Object.values(a); };
+assert.deepEqual(arten(stand(5, 0, 100)), [5, 0, 25, 0]); assert.deepEqual(arten(stand(40, 40, 50)), [15, 10, 5, 0]); assert.deepEqual(arten(stand(3, 2, FRAGEN.length - 5)), [3, 2, 0, 25]); assert.deepEqual(arten(stand(FRAGEN.length, 0, 0)), [30, 0, 0, 0]);
 console.log(`OK: ${FRAGEN.length} Fragen, ${KAPITEL.length} Kapitel, ${FAELLE.length} Fälle`);
