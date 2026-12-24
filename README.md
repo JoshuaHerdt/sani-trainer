@@ -4,6 +4,7 @@ Lern-App für die Ausbildung zum Sanitätshelfer, aufgebaut wie eine Führersche
 
 - **Lernen:** 29 Kapitel, einfach erklärt, mit Zeichnungen, Animationen, Fotos und Video
 - **Üben:** 30 Fragen mit sofortiger Auflösung. Falsch beantwortete Fragen kommen zuerst wieder. Auch nach Thema, nur Fehler oder nur markierte
+- **Fallbeispiele:** fünf Einsätze mit Entscheidungen, Folgen und Nachbesprechung (`data/faelle.js`)
 - **Prüfung:** 30 Fragen, 45 Minuten, Fehlerpunkte. Bestanden mit höchstens 10 Fehlerpunkten, aber nicht mit zwei falschen 5-Punkte-Fragen
 
 217 Fragen mit Mehrfachauswahl, Zahleneingabe, Bildern, Videos und Tonaufnahmen. Der Lernstand bleibt im Browser, es gibt kein Konto und keine Datenübertragung. Über HTTPS lässt sich die App auf dem Handy installieren und offline nutzen.

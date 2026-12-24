@@ -3,7 +3,7 @@ const KAP = Object.fromEntries(KAPITEL.map(k => [k.id, k])), QID = Object.fromEn
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* ---------- Speicher (nur auf diesem Gerät) ---------- */
-const LEER = () => ({ stat: {}, merk: [], gelesen: [], pruef: [], sitzung: null });
+const LEER = () => ({ stat: {}, merk: [], gelesen: [], pruef: [], sitzung: null, faelle: {}, fall: null });
 let S = LEER();
 try { S = Object.assign(S, JSON.parse(localStorage.getItem('sani-trainer') || '{}')); } catch (e) { /* defekter Stand: neu beginnen */ }
 if (S.sitzung && !S.sitzung.ids.every(i => QID[i])) S.sitzung = null;
@@ -25,6 +25,7 @@ function start() {
     <div class="modi">
     <a href="#/lernen"><strong>Lernen</strong><span>${KAPITEL.length} Kapitel, einfach erklärt. ${S.gelesen.length} gelesen.</span><em aria-hidden="true">›</em></a>
     <a href="#/ueben"><strong>Üben</strong><span>30 Fragen mit sofortiger Auflösung und Erklärung.</span><em aria-hidden="true">›</em></a>
+    <a href="#/faelle"><strong>Fallbeispiele</strong><span>${FAELLE.length} Einsätze, in denen du Schritt für Schritt entscheidest.</span><em aria-hidden="true">›</em></a>
     <a href="#/pruefung"><strong>Prüfung</strong><span>30 Fragen, 45 Minuten, Fehlerpunkte wie beim Führerschein.</span><em aria-hidden="true">›</em></a></div>
     <p class="klein leise" style="margin-top:2rem">Zum Lernen für Kurs und Prüfung. Die App ersetzt keine Ausbildung. Im Notfall 112 wählen. <a href="#/info">Quellen und Lernstand verwalten</a></p>`;
 }
@@ -67,6 +68,7 @@ function ueben() {
   const f = fehlerFragen(), m = FRAGEN.filter(q => S.merk.includes(q.id));
   app.innerHTML = `<h1>Üben</h1><p class="leise">Nach jeder Frage siehst du sofort die Lösung mit Erklärung. Fragen, die du zuletzt falsch hattest, kommen zuerst wieder.</p>${offen()}
     <div class="reihe"><button class="kn" id="u30">30 Fragen starten</button><button class="kn z" id="uf" ${f.length ? '' : 'disabled'}>Meine Fehler (${f.length})</button><button class="kn z" id="um" ${m.length ? '' : 'disabled'}>Markierte (${m.length})</button><button class="kn z" id="ub">Nur Bild, Video und Ton (${FRAGEN.filter(q => q.m).length})</button></div>
+    <p style="margin-top:1.4rem"><a href="#/faelle">Fallbeispiele: Einsätze Schritt für Schritt entscheiden</a></p>
     <h2 style="margin-top:2.2rem">Themen auswählen</h2><p class="leise">Ohne Auswahl kommen Fragen aus allen Themen.</p>
     <ul class="wahl">${KAPITEL.map(k => `<li><label><input type="checkbox" value="${k.id}"><span>${k.t} <span class="leise klein">(${fragenVon(k.id).length})</span></span></label></li>`).join('')}</ul>`;
   const wahl = () => [...app.querySelectorAll('.wahl input:checked')].map(x => x.value), knopf = document.getElementById('u30');
@@ -165,6 +167,46 @@ function ergebnis() {
   app.querySelectorAll('[data-i]').forEach(l => l.addEventListener('click', () => { z.i = +l.dataset.i; sichern(); }));
 }
 
+/* ---------- Fallbeispiele ---------- */
+const FALL = Object.fromEntries(FAELLE.map(f => [f.id, f]));
+const fallRichtig = z => z.wahl.filter((o, i) => FALL[z.id].schritte[i].a[o][0]).length;
+function fallListe() {
+  const l = S.fall && FALL[S.fall.id] && !S.fall.ende ? S.fall : null;
+  app.innerHTML = `<h1>Fallbeispiele</h1><p class="leise">Du bist als Sanitätshelfer im Einsatz. Jede Entscheidung hat Folgen für deinen Patienten.</p>
+    ${l ? `<div class="box gelb"><b>Einsatz läuft: ${FALL[l.id].t}</b><p>Schritt ${l.i + 1} von ${FALL[l.id].schritte.length}</p><a class="kn z" href="#/faelle/${l.id}">Fortsetzen</a></div>` : ''}
+    <ul class="kap">${FAELLE.map(f => { const b = S.faelle[f.id]; return `<li><a href="#/faelle/${f.id}"><span><b>${f.t}</b><small>${f.meldung}</small></span><span class="mini">${b === undefined ? 'neu' : `Bestes Ergebnis ${b}/${f.schritte.length}`}</span></a></li>`; }).join('')}</ul>`;
+}
+function fallStart(id) { S.fall = { id, i: 0, wahl: [], folge: FALL[id].schritte.map(s => mische(s.a.map((_, i) => i))), ende: false }; sichern(); fallZeige(); scrollTo(0, 0); }
+function fall(id) {
+  if (!FALL[id]) return fallListe();
+  if (S.fall && S.fall.id === id) return fallZeige();
+  const f = FALL[id];
+  app.innerHTML = `<article class="lektion"><p class="klein"><a href="#/faelle">Alle Fallbeispiele</a></p><h1>${f.t}</h1><div class="box gelb"><b>Einsatzmeldung</b>${f.meldung}</div>
+    <p>Der Einsatz hat ${f.schritte.length} Entscheidungen. Du wählst jeweils eine Möglichkeit und siehst sofort, was passiert. Zurücknehmen geht nicht.</p><button class="kn" id="fs">Einsatz starten</button></article>`;
+  document.getElementById('fs').onclick = () => { if (!S.fall || S.fall.ende || !S.fall.wahl.length || confirm(`Der laufende Einsatz „${FALL[S.fall.id].t}“ wird verworfen. Neu beginnen?`)) { fallStart(id); app.focus({ preventScroll: true }); } };
+}
+function fallZeige() {
+  const z = S.fall, f = FALL[z.id]; if (z.ende) return fallEnde();
+  const s = f.schritte[z.i], w = z.wahl[z.i], fertig = w !== undefined, o = fertig ? s.a[w] : null, bild = (o && o[3]) || s.m, letzter = z.i === f.schritte.length - 1;
+  app.innerHTML = `<div class="qk"><span><b>${f.t}</b></span><span class="leise">Schritt ${z.i + 1} von ${f.schritte.length}</span></div>
+    <div class="spur" aria-hidden="true">${f.schritte.map((x, i) => `<i class="${z.wahl[i] === undefined ? (i === z.i ? 'jetzt' : '') : x.a[z.wahl[i]][0] ? 'ok' : 'nein'}"></i>`).join('')}</div>
+    <section class="frage"><div class="inhalt ${bild ? 'mitbild' : ''}"><div><p class="lage">${s.lage}</p><h1 id="ft">${s.f}</h1>
+    <div class="wege ${fertig ? 'fertig' : ''}" role="group" aria-labelledby="ft">${z.folge[z.i].map(k => { const a = s.a[k], c = !fertig ? '' : a[0] ? 'ri' : k === w ? 'fa' : '', u = !fertig ? '' : k === w ? (a[0] ? 'Deine Wahl, richtig' : 'Deine Wahl, falsch') : a[0] ? 'Richtig wäre gewesen' : '';
+      return `<button data-k="${k}" class="${c}" ${fertig ? 'disabled' : ''}>${a[1]}${u ? `<span class="urt">${u}</span>` : ''}</button>`; }).join('')}</div></div>
+    ${bild ? `<div class="med">${o && o[3] ? '<p class="neu">Neue Werte</p>' : ''}${media(bild)}</div>` : ''}</div>
+    <div aria-live="polite">${fertig ? `<div class="erkl ${o[0] ? '' : 'f'}"><strong>${o[0] ? 'Gute Entscheidung' : 'Keine gute Entscheidung'}</strong><p>${o[2]}</p><p>${s.e}</p></div>` : ''}</div></section>
+    <div class="fuss"><a class="kn z" href="#/faelle">Pause</a>${fertig ? `<button class="kn" id="we">${letzter ? 'Zur Nachbesprechung' : 'Weiter im Einsatz'}</button>` : ''}</div>`;
+  app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { z.wahl[z.i] = +b.dataset.k; sichern(); fallZeige(); const n = document.getElementById('we'); n.focus({ preventScroll: true }); app.querySelector('.erkl').scrollIntoView({ block: 'nearest' }); });
+  if (fertig) document.getElementById('we').onclick = () => { if (letzter) { z.ende = true; S.faelle[z.id] = Math.max(S.faelle[z.id] || 0, fallRichtig(z)); } else z.i++; sichern(); fallZeige(); scrollTo(0, 0); app.focus({ preventScroll: true }); };
+}
+function fallEnde() {
+  const z = S.fall, f = FALL[z.id], r = fallRichtig(z), n = f.schritte.length;
+  app.innerHTML = `<div class="erg ${r < n - 2 ? 'f' : ''}"><h1>Nachbesprechung</h1><b>${r} / ${n}</b>richtige Entscheidungen<p>${r === n ? 'Fehlerfrei. Dein Patient war in guten Händen.' : r >= n - 2 ? 'Gut gelöst. Sieh dir die Fehler noch einmal an.' : 'Lies das Kapitel noch einmal und versuche den Einsatz erneut.'}</p></div>
+    <h2>${f.t}: der richtige Ablauf</h2><ol class="ablauf">${f.schritte.map((s, i) => { const o = s.a[z.wahl[i]]; return `<li class="${o[0] ? '' : 'falsch'}"><span><b>${s.a.find(a => a[0])[1]}</b>${o[0] ? '' : `<br><span class="falschtext">Du hattest gewählt: ${o[1]}</span>`}<br><span class="leise">${s.e}</span></span></li>`; }).join('')}</ol>
+    <div class="reihe"><button class="kn" id="nochmal">Einsatz wiederholen</button><a class="kn z" href="#/faelle">Anderer Einsatz</a><a class="kn z" href="#/lernen/${f.k}">Kapitel lesen</a></div>`;
+  document.getElementById('nochmal').onclick = () => { fallStart(z.id); app.focus({ preventScroll: true }); };
+}
+
 /* ---------- Info ---------- */
 function info() {
   const bilder = [...Object.values(FOTOS), ...Object.values(VIDEOS), ...Object.values(TOENE)];
@@ -178,8 +220,8 @@ function info() {
 function zeige() {
   clearInterval(uhr);
   const [, a = '', b] = location.hash.split('/');
-  ({ '': start, lernen: () => b ? lektion(b) : lernen(), ueben, pruefung, quiz, ergebnis, info }[a] || start)();
-  const bereich = a === 'quiz' || a === 'ergebnis' ? (S.sitzung && S.sitzung.art === 'pruefung' ? 'pruefung' : 'ueben') : a;
+  ({ '': start, lernen: () => b ? lektion(b) : lernen(), ueben, faelle: () => b ? fall(b) : fallListe(), pruefung, quiz, ergebnis, info }[a] || start)();
+  const bereich = a === 'quiz' || a === 'ergebnis' ? (S.sitzung && S.sitzung.art === 'pruefung' ? 'pruefung' : 'ueben') : a === 'faelle' ? 'ueben' : a;
   document.querySelectorAll('nav a').forEach(l => l.hash === '#/' + bereich ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
   scrollTo(0, 0); app.focus({ preventScroll: true });
 }
