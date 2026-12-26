@@ -6,7 +6,7 @@ const GRUPPEN = [
   { id: 'grund', t: 'Grundlagen' }, { id: 'leben', t: 'Lebensrettung' }, { id: 'innere', t: 'Innere Notfälle' },
   { id: 'trauma', t: 'Verletzungen' }, { id: 'umwelt', t: 'Strom, Hitze, Kälte, Gift' }, { id: 'wort', t: 'Fachsprache' }
 ];
-const O2 = 'Sauerstoff', INF = 'Infusion', MON = 'Überwachung', ENG = 'Vitalparameter in kurzen Abständen messen';
+const O2 = 'Sauerstoff', INF = 'Infusion';
 
 const KAPITEL = [
 { id:'abcde', g:'grund', t:'Das ABCDE-Schema', quelle:'5–6', m:'stand:tourniquet',
@@ -20,7 +20,7 @@ const KAPITEL = [
    ['Circulation, der Kreislauf','<b>Prüfen:</b> Puls, Recap-Zeit, Blutdruck, Blutungen, Becken und Oberschenkel.<br><b>Tun:</b> Druckverband, Tourniquet, Beckenschlinge, Volumen.'],
    ['Disability, das Gehirn','<b>Prüfen:</b> Bewusstsein (GCS), Pupillen, Blutzucker, Vergiftung?<br><b>Tun:</b> Ursache behandeln, zum Beispiel Zucker geben.'],
    ['Exposure, der ganze Körper','<b>Prüfen:</b> entkleiden, Bodycheck von Kopf bis Fuß.<br><b>Tun:</b> vor Auskühlung schützen.']],
-  extra:`<h2>Und danach?</h2><p>Es folgt die Befragung nach SAMPLER und OPQRST. Bei kritischen Patienten wiederholst du ABCDE immer wieder (<b>Reevaluation</b>). So merkst du früh, wenn der Druckverband nicht hält oder das Bewusstsein nachlässt. Auch die Übergabe gliederst du nach ABCDE. Ein EKG ist sinnvoll, darf aber den Transport eines kritischen Patienten nie verzögern.</p><h2>Tourniquet anlegen</h2>{{video:tourniquet}}`,
+  extra:`<h2>Und danach?</h2><p>Es folgt die Befragung nach SAMPLER und OPQRST. Bei kritischen Patienten wiederholst du ABCDE immer wieder (<b>Reevaluation</b>). Dabei misst du auch die Vitalparameter neu. So merkst du früh, wenn der Druckverband nicht hält oder das Bewusstsein nachlässt. Auch die Übergabe gliederst du nach ABCDE. Ein EKG ist sinnvoll, darf aber den Transport eines kritischen Patienten nie verzögern.</p><details class="mehr"><summary>Video: Tourniquet anlegen</summary>{{video:tourniquet}}</details>`,
   merke:'Erst behandeln, dann weitergehen. Nach E beginnst du wieder von vorn.' },
 
 { id:'anamnese', g:'grund', t:'Befragen: SAMPLER und OPQRST', quelle:'4, 7–8',
@@ -69,7 +69,7 @@ const KAPITEL = [
   kern:'Keine Reaktion und keine normale Atmung bedeuten: sofort drücken.',
   text:`<p>Reagiert jemand nicht und atmet nicht normal, steht der Kreislauf still. Schon nach wenigen Minuten nimmt das Gehirn ohne Sauerstoff Schaden. Mit der Herzdruckmassage pumpst du von außen weiter, bis der Defibrillator oder der Rettungsdienst übernimmt.</p>`,
   geraet:[['Maske und Beutel','dicht aufsetzen, Beutel mit Reservoir an den Sauerstoff'],['Guedeltubus','hält die Zunge vom Rachen weg'],['Absaugung','griffbereit neben den Kopf'],[INF,'zwei i.v.-Zugänge vorbereiten']],
-  extra:`<div class="paar"><figure>{{foto:beatmungsbeutel}}<figcaption>1 Maske, 2 Filter, 3 Beutel</figcaption></figure><figure>{{foto:guedeltubus}}<figcaption>Guedeltuben</figcaption></figure></div><h2>Im Team</h2><p>Einer drückt, der andere klebt den AED und bereitet dann am Kopf die Beatmung vor. Die Druckmassage läuft dabei möglichst ohne Pause.</p><p>Wechselt euch <b>alle 2 Minuten</b> ab, denn wer müde wird, drückt zu flach. 2 Minuten entsprechen 5 Zyklen oder einer Analysephase des AED.</p><h2>Video: So sieht es in echt aus</h2>{{video:herzdruckmassage}}`,
+  extra:`<h2>Im Team</h2><p>Einer drückt, der andere klebt den AED und bereitet dann am Kopf die Beatmung vor. Die Druckmassage läuft dabei möglichst ohne Pause.</p><p>Wechselt euch <b>alle 2 Minuten</b> ab, denn wer müde wird, drückt zu flach. 2 Minuten entsprechen 5 Zyklen oder einer Analysephase des AED.</p><details class="mehr"><summary>Video: Herzdruckmassage</summary>{{video:herzdruckmassage}}</details><details class="mehr"><summary>Fotos: Beatmungsbeutel und Guedeltuben</summary><div class="paar"><figure>{{foto:beatmungsbeutel}}<figcaption>1 Maske, 2 Filter, 3 Beutel</figcaption></figure><figure>{{foto:guedeltubus}}<figcaption>Guedeltuben</figcaption></figure></div></details>`,
   merke:'30-mal drücken, 2-mal beatmen. Schnappatmung ist keine normale Atmung, im Zweifel drücken.',
   hinweis:'Ergänzung, steht nicht im Skript: Drucktiefe 5 bis 6 cm, Frequenz 100 bis 120 pro Minute, Druckpunkt in der Mitte der Brust. Den Brustkorb nach jedem Druck ganz entlasten.' },
 
@@ -87,7 +87,7 @@ const KAPITEL = [
   text:`<p>Beim generalisierten Anfall entladen sich Nervenzellen im ganzen Gehirn gleichzeitig. Oft beginnt es mit einem Schrei und einem Sturz. Dann wird der Körper steif (<b>tonisch</b>), danach zuckt er häufig rhythmisch (<b>klonisch</b>). Meist endet der Anfall von selbst.</p>`,
   zeichen:['Initialschrei, Sturz','steif, danach oft Zuckungen','gestörte Atmung, Zyanose','Speichelfluss, „Schaum“','Einnässen, Einkoten'],
   tun:[['Krampfen lassen','Festhalten stoppt den Anfall nicht und kann verletzen.'],['Schützen','Möbel wegräumen, etwas Weiches unter den Kopf.'],['Reize verringern','Lärm und grelles Licht vermeiden, Schaulustige wegschicken.'],['Zeit stoppen','Beginn, Ende und Dauer notieren.'],['Untersuchen','ABCDE, SAMPLER und Blutzucker messen. Auch ein Unterzucker kann einen Anfall auslösen.']],
-  geraet:[[O2,'Brille 4 l/min oder Maske 6–12 l/min'],[INF,'vorbereiten, langsam infundieren'],[MON,ENG]],
+  geraet:[[O2,'Brille 4 l/min oder Maske 6–12 l/min'],[INF,'vorbereiten, langsam infundieren']],
   achtung:'Nie etwas zwischen die Zähne schieben. Das verletzt den Patienten oder dich.',
   extra:`<h2>Nach dem Anfall</h2><div class="tab"><table><tbody><tr><td>Bewusstlos, atmet normal</td><td>Seitenlage, Bodycheck, O₂ über Brille 4 l oder Maske als „Dusche“ 6–15 l</td></tr><tr><td>Ansprechbar</td><td>RR systolisch über 130: Oberkörper 30° hoch, unter 130: flach. Bodycheck, O₂ über Maske 6–12 l</td></tr></tbody></table></div>`,
   merke:'Krampfen lassen, Kopf schützen, Zeit stoppen, danach Blutzucker messen.' },
@@ -97,7 +97,7 @@ const KAPITEL = [
   text:`<p>Ein Teil des Gehirns wird nicht mehr durchblutet, meist durch ein verstopftes Gefäß, seltener durch eine Blutung. Vor Ort kannst du beides nicht unterscheiden. Entscheidend sind Erkennen, Notruf und der genaue Beginn der Beschwerden.</p>`,
   zeichen:['neurologische Störungen','Lähmung, oft halbseitig','Sehstörungen','Kopfschmerzen','unterschiedlich große Pupillen','Bewusstseinseintrübung','Angst, Einnässen'],
   tun:[['Notruf','Gib durch, seit wann die Beschwerden bestehen. Davon hängt die Behandlung ab.'],['Nach Blutdruck lagern','Systolisch <b>über 130</b>: Oberkörper 30° hoch, das entlastet das Gehirn. <b>Unter 130</b>: flach, sonst kommt oben zu wenig Blut an.'],['Gelähmte Seite polstern','Der Patient spürt dort Druckstellen nicht.'],['Blutzucker messen','Ein Unterzucker kann einen Schlaganfall täuschend echt nachahmen.'],['ABCDE und SAMPLER','Angehörige befragen, wenn der Patient nicht sprechen kann.']],
-  geraet:[[O2,'Maske, 6–12 l/min'],[INF,'vorbereiten, Tempo nach Blutdruck'],[MON,ENG]],
+  geraet:[[O2,'Maske, 6–12 l/min'],[INF,'vorbereiten, Tempo nach Blutdruck']],
   merke:'Über 130 hoch, unter 130 flach. Und immer Blutzucker messen.',
   hinweis:'Ergänzung, der Schnelltest FAST. Face: Hängt beim Lächeln ein Mundwinkel? Arms: Sinkt ein Arm ab, wenn beide gehoben werden? Speech: Klingt ein nachgesprochener Satz verwaschen? Time: Schon ein Zeichen genügt für den Notruf.' },
 
@@ -116,7 +116,7 @@ const KAPITEL = [
   text:`<p>Ein Herzkranzgefäß ist verschlossen, und der Herzmuskel dahinter stirbt ab. Typisch ist ein drückender Schmerz <b>hinter dem Brustbein</b> (retrosternal), der ausstrahlt, etwa in Arm, Kiefer oder Rücken.</p>`,
   zeichen:['drückender, ausstrahlender Brustschmerz','Engegefühl, Atemnot','Todesangst, Panik','Übelkeit, Erbrechen','Schockzeichen, Zyanose'],
   tun:[['Hinsetzen lassen','Die atemerleichternde Sitzposition entlastet das Herz.'],['Luft verschaffen','Frischluft, enge Kleidung öffnen.'],['Beruhigen','Ruhig mitatmen. Stress und Anstrengung belasten das Herz zusätzlich.'],['Eigene Medikamente','Beim Einnehmen verordneter Notfallmedikamente helfen.'],['ABCDE und SAMPLER','AED bereithalten, der Patient kann jederzeit einen Kreislaufstillstand bekommen.']],
-  geraet:[[O2,'Nur wenn die SpO₂ nicht über 94 % liegt: Maske, 6–12 l/min. Ziel sind 94–96 %'],[INF,'vorbereiten, langsam infundieren'],[MON,ENG]],
+  geraet:[[O2,'Nur wenn die SpO₂ nicht über 94 % liegt: Maske, 6–12 l/min. Ziel sind 94–96 %'],[INF,'vorbereiten, langsam infundieren']],
   achtung:'Keine Schocklage, auch nicht bei Schockzeichen. Das zurückströmende Blut überlastet das geschwächte Herz.',
   extra:`<h2>Angina pectoris</h2><p>„Brustenge“ ist ein anfallsartiger Schmerz durch <b>verengte</b> Herzkranzgefäße. Sie kann einen Infarkt ankündigen. Die Grunderkrankung heißt <b>koronare Herzkrankheit (KHK)</b>.</p>`,
   merke:'Sitzen statt Schocklage. Sauerstoff nur, wenn er wirklich fehlt.' },
@@ -126,7 +126,7 @@ const KAPITEL = [
   text:`<p>Bluthochdruck selbst spürt man oft nicht. Gefährlich wird es, wenn der Druck sehr hoch ist und <b>Organe</b> darunter leiden. Genau das trennt die Krise vom Notfall.</p>`,
   zeichen:['Kopfschmerzen','Nasenbluten','Sehstörungen','Atemnot','neurologische Störungen'],
   tun:[['Oberkörper 30° hoch','So fließt weniger Blut in den Kopf.'],['ABCDE und SAMPLER','Gezielt nach Sehstörungen, Atemnot und Lähmungen fragen.']],
-  geraet:[[O2,'Maske, 6 l/min'],[INF,'vorbereiten, langsam infundieren'],[MON,ENG]],
+  geraet:[[O2,'Maske, 6 l/min'],[INF,'vorbereiten, langsam infundieren']],
   achtung:'Es droht ein Lungenödem. Deshalb laufen Infusionen hier nur langsam.',
   tabelle:{kopf:['RR systolisch','Beschwerden','Das ist'],zeilen:[['140–220 mmHg','','Hypertonie'],['über 220 mmHg','nein','hypertensive Krise'],['über 220 mmHg','ja','hypertensiver Notfall']]},
   merke:'Die Beschwerden machen aus der Krise den Notfall.',
@@ -148,7 +148,7 @@ const KAPITEL = [
   tun:[['Aufrecht hinsetzen','So sammelt sich die Flüssigkeit unten, und oben bleibt Platz zum Atmen.'],['Beruhigen','Angst erhöht den Sauerstoffbedarf.'],['ABCDE und SAMPLER','Nach Herzerkrankungen fragen.']],
   geraet:[[O2,'Maske, 12–15 l/min'],['Absaugung','bereithalten'],[INF,'vorbereiten, nur langsam infundieren']],
   achtung:'Nie flach oder mit erhöhten Beinen lagern. Mehr Blut in der Lunge verschlimmert das Ödem.',
-  extra:`<h2>So klingen Rasselgeräusche</h2>{{ton:rasseln}}<p class="klein leise">Aufnahme bei einer Lungenentzündung. Feuchtes Rasseln entsteht durch Flüssigkeit in der Lunge.</p>`,
+  extra:`<h2>So klingt Rasseln</h2>{{ton:rasseln}}<p class="klein leise">Aufnahme bei einer Lungenentzündung.</p>`,
   merke:'Rasseln und Schaum: aufrecht setzen, viel Sauerstoff, wenig Infusion.' },
 
 { id:'allergie', g:'innere', t:'Allergischer Schock', quelle:'21', m:'pose:klapp',
@@ -156,7 +156,7 @@ const KAPITEL = [
   text:`<p>Das Immunsystem überreagiert, und zwei Dinge werden gleichzeitig gefährlich: Die Gefäße erweitern sich, der <b>Blutdruck fällt</b>. Und die Schleimhäute schwellen an, die <b>Atemwege werden eng</b>. Die Klappmesserlage hilft gegen beides.</p>`,
   zeichen:['Rötung, Quaddeln','Atemnot, Pfeifen beim Einatmen','Schockzeichen','Todesangst, Panik','Zyanose'],
   tun:[['Allergen entfernen','Zum Beispiel den Stachel.'],['Klappmesserlage','Oberkörper 45° hoch für die Atmung, Beine hoch für den Kreislauf.'],['Luft verschaffen','Frischluft, enge Kleidung öffnen.'],['Kühlen','Den Hals von außen, bei Bedarf auch die Kontaktstelle. Das bremst die Schwellung.'],['Notfallset','Bei der Anwendung eigener Medikamente helfen.'],['ABCDE und SAMPLER','Immer wieder prüfen, der Zustand kann schnell kippen.']],
-  geraet:[[O2,'Maske, 15 l/min'],[INF,'<b>zwei</b> vorbereiten, zügig infundieren'],[MON,ENG]],
+  geraet:[[O2,'Maske, 15 l/min'],[INF,'<b>zwei</b> vorbereiten, zügig infundieren']],
   merke:'Klappmesser: oben für die Luft, unten für den Kreislauf.' },
 
 { id:'schock', g:'innere', t:'Schock', quelle:'22, 37', m:'pose:schock',
@@ -164,7 +164,7 @@ const KAPITEL = [
   text:`<p>Im Schock reicht das Blut nicht mehr für alle Organe. Der Körper steuert gegen: Das Herz schlägt schneller, und die Gefäße in Haut, Armen und Beinen ziehen sich zusammen. Deshalb ist der Patient <b>blass, kalt und schweißig</b>.</p>`,
   zeichen:['HF über 100 pro Minute','RR systolisch unter 100 mmHg','Blässe, Zyanose','kalter Schweiß, Zittern','unruhig, verwirrt','Bewusstseinseintrübung'],
   tun:[['Ursache stoppen','Zum Beispiel eine Blutung stillen.'],['Schocklage','Beine hoch, wenn nichts dagegen spricht. So fließt Blut zu den wichtigen Organen.'],['Wärmeerhalt','Zudecken, auch von unten isolieren.'],['ABCDE und SAMPLER','Immer wieder von vorn.']],
-  geraet:[[O2,'Maske, 6–12 l/min'],[INF,'<b>zwei</b> vorbereiten, zügig infundieren'],[MON,ENG]],
+  geraet:[[O2,'Maske, 6–12 l/min'],[INF,'<b>zwei</b> vorbereiten, zügig infundieren']],
   achtung:'Keine Schocklage, wenn das Herz die Ursache ist, bei allergischem Schock (dort Klappmesserlage) und bei bestimmten Verletzungen, etwa an Kopf oder Brustkorb.',
   extra:`<h2>So viel Blut kann verloren gehen</h2>{{blut}}<p>Ein Erwachsener mit 70 kg hat rund 5 bis 6 Liter Blut. Innere Blutungen siehst du nicht. Deshalb musst du wissen, wie viel in jede Region passt.</p>`,
   merke:'Puls höher als der systolische Blutdruck: hochgradiger Schockverdacht.' },
@@ -174,7 +174,7 @@ const KAPITEL = [
   text:`<p>Blut, das mit Magensäure in Kontakt war, wird dunkel und krümelig wie <b>Kaffeesatz</b>. Auf dem Weg durch den Darm wird daraus schwarzer <b>Teerstuhl</b>. Helles Blut spricht für eine frische Blutung.</p>`,
   zeichen:['Bluterbrechen, hell oder wie Kaffeesatz','Teerstuhl, Blut aus dem Rektum','Bluthusten','harte Bauchdecke, Schmerzen','Schockzeichen, Zyanose'],
   tun:[['Ohne Schockzeichen','Oberkörper 30° hoch, Knierolle. Das entspannt den Bauch.'],['Mit Schockzeichen','Flach und seitlich lagern. Erbrochenes Blut kann so abfließen.'],['ABCDE und SAMPLER','Nach Gerinnungshemmern fragen.']],
-  geraet:[[O2,'Maske, 8–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck'],[MON,ENG]],
+  geraet:[[O2,'Maske, 8–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck']],
   merke:'Mit Schockzeichen flach auf die Seite, ohne 30° hoch mit Knierolle.' },
 
 { id:'hypogly', g:'innere', t:'Unterzucker (Hypoglykämie)', quelle:'34', m:'bz:42',
@@ -182,7 +182,7 @@ const KAPITEL = [
   text:`<p>Das Gehirn lebt fast nur von Zucker. Fällt der Blutzucker unter den Normbereich von 70 bis 110 mg/dl, wird der Patient unruhig, verwirrt und schließlich bewusstlos. Gefährdet sind vor allem Menschen mit Diabetes, oft nach Anstrengung oder einer ausgelassenen Mahlzeit.</p>`,
   zeichen:['Heißhunger','Unruhe, Verwirrtheit','Kopfschmerzen','Bewusstseinseintrübung','Schockzeichen','oft nach Anstrengung'],
   tun:[['Blutzucker messen','Bei jedem unklar verwirrten oder bewusstlosen Patienten.'],['Zucker geben','Nur wer klar bei Bewusstsein ist und schlucken kann: Traubenzucker oder ein süßes Getränk.'],['Oberkörper 30° hoch','Bei Bewusstlosigkeit mit normaler Atmung: Seitenlage.'],['Nachmessen','Alle 5 Minuten, bis der Wert stabil ist.']],
-  geraet:[[O2,'Maske, 6–8 l/min'],[INF,'vorbereiten'],[MON,ENG]],
+  geraet:[[O2,'Maske, 6–8 l/min'],[INF,'vorbereiten']],
   merke:'Verwirrt, aggressiv oder bewusstlos? Immer an den Blutzucker denken.',
   hinweis:'Hier weicht die App vom Skript ab. Das Skript nennt auch bei Bewusstseinstrübung und Bewusstlosigkeit Traubenzucker oder Gel in die Wangentasche. Nach gängigen Erste-Hilfe-Empfehlungen gibst du Bewusstlosen nichts in den Mund, weil sie es einatmen können. Frag deine Ausbilder, was in eurer Prüfung gilt. Die App stellt dazu keine Prüfungsfrage.' },
 
@@ -191,7 +191,7 @@ const KAPITEL = [
   text:`<p>Ein Bruch ist <b>sicher</b>, wenn der Arm oder das Bein falsch steht, sich an falscher Stelle bewegt oder knirscht (<b>Krepitation</b>). Schmerz, Schwellung und Bluterguss sind unsichere Zeichen. Knirschen löst du nie absichtlich aus.</p>`,
   zeichen:['Schmerzen, Schwellung, Bluterguss','eingeschränkte Bewegung','Fehlstellung, falsche Beweglichkeit','Knirschen','Wunden, Schockzeichen'],
   tun:[['Blutung stillen','Danach Wunden versorgen.'],['DMS prüfen','<b>D</b>urchblutung, <b>M</b>otorik, <b>S</b>ensibilität: Ist die Haut warm und rosig? Bewegt der Patient Finger oder Zehen? Spürt er dich?'],['Ruhigstellen und hochlagern','Bewegung schmerzt und verletzt weiteres Gewebe.'],['Kühlen','Nur geschlossene Verletzungen.'],['DMS noch einmal prüfen','Nach dem Schienen darf nichts schlechter sein als vorher.'],['ABCDE, Bodycheck, SAMPLER','Schocklage, wenn nichts dagegen spricht.']],
-  geraet:[[O2,'Maske, 6–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck'],[MON,ENG]],
+  geraet:[[O2,'Maske, 6–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck']],
   merke:'DMS vor und nach jedem Schienen.' },
 
 { id:'sht', g:'trauma', t:'Schädel-Hirn-Trauma', quelle:'24', m:'pupillen:aniso',
@@ -199,8 +199,8 @@ const KAPITEL = [
   text:`<p>Eine Blutung im Schädel braucht Platz, den es nicht gibt. Der Druck steigt und quetscht das Gehirn. Tückisch ist das <b>freie Intervall</b>: Der Patient ist kurz bewusstlos, wirkt dann wieder normal und trübt später plötzlich ein.</p>`,
   zeichen:['Wunde, Austritt von Blut oder Hirnwasser (Liquor)','Eintrübung, freies Intervall','unterschiedlich große Pupillen','Übelkeit, Erbrechen','gestörte Atmung','Unruhe, Blässe, Zyanose'],
   tun:[['HWS ruhigstellen','Was den Kopf trifft, trifft oft auch die Halswirbelsäule.'],['Nach Blutdruck lagern','Systolisch <b>über 130</b>: Oberkörper 30° hoch. <b>Unter 130</b>: flach. Bei offenem SHT oder Polytrauma immer flach.'],['Wunden versorgen','Bodycheck machen, Wunden am Kopf nur locker und keimfrei abdecken.'],['Immer wieder prüfen','GCS und Pupillen wiederholen. Jede Verschlechterung sofort melden.']],
-  geraet:[[O2,'Maske, 6–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck'],[MON,ENG]],
-  extra:`<h2>Unterschiedliche Pupillen in echt</h2>{{foto:pupillen}}<p>Der Fachbegriff heißt <b>Anisokorie</b>. Nach einem Unfall ist sie ein Alarmzeichen für steigenden Hirndruck.</p>`,
+  geraet:[[O2,'Maske, 6–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck']],
+  extra:`<p>Unterschiedlich große Pupillen heißen <b>Anisokorie</b>. Nach einem Unfall sind sie ein Alarmzeichen für steigenden Hirndruck.</p><details class="mehr"><summary>Foto: So sieht es in echt aus</summary>{{foto:pupillen}}</details>`,
   merke:'Bei jedem Schädel-Hirn-Trauma an die Halswirbelsäule denken.' },
 
 { id:'thorax', g:'trauma', t:'Verletzter Brustkorb (Thorax)', quelle:'25', m:'foto:pneumothorax',
@@ -208,7 +208,7 @@ const KAPITEL = [
   text:`<p>Gebrochene Rippen können die Lunge anstechen. Gelangt Luft zwischen Lunge und Brustwand, fällt die Lunge zusammen (<b>Pneumothorax</b>). Auf dieser Seite hörst du dann <b>kein oder nur ein schwaches Atemgeräusch</b>. Im Bild ist links die gesunde und rechts die zusammengefallene Lunge zu sehen.</p>`,
   zeichen:['Schmerzen beim Atmen','fehlendes oder schwaches Atemgeräusch','Brustkorb bewegt sich ungleich','Wunden, Auswurf','Zyanose, Schockzeichen','Bewusstseinseintrübung'],
   tun:[['Oberkörper entkleiden','Sonst übersiehst du die Verletzung.'],['Aufrecht hinsetzen','Das erleichtert die Atmung. Ausnahme Polytrauma: ruhigstellen und flach lagern.'],['Wunden versorgen','Dazu Bodycheck und Frischluft.'],['ABCDE und SAMPLER','Beide Seiten abhören und vergleichen.']],
-  geraet:[[O2,'Maske, 12–15 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck'],[MON,ENG]],
+  geraet:[[O2,'Maske, 12–15 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck']],
   merke:'Sitzen, solange kein Polytrauma vorliegt, und viel Sauerstoff.' },
 
 { id:'abdomen', g:'trauma', t:'Verletzter Bauch (Abdomen)', quelle:'26', m:'pose:knie',
@@ -216,7 +216,7 @@ const KAPITEL = [
   text:`<p>Reißen Milz oder Leber, blutet es unsichtbar in den Bauchraum, möglich sind <b>4 bis 7 Liter</b>. Eine harte Bauchdecke mit <b>Abwehrspannung</b> ist ein Alarmzeichen.</p>`,
   zeichen:['harte Bauchdecke, Abwehrspannung','Schmerzen, Blutergüsse, Wunden','beeinträchtigte Atmung','Schockzeichen, Zyanose'],
   tun:[['Flach lagern mit Knierolle','Angewinkelte Beine entspannen die Bauchdecke. Bei Polytrauma ruhigstellen und flach lagern.'],['Wunden versorgen','Dazu Bodycheck.'],['ABCDE und SAMPLER','Puls und Blutdruck wiederholt messen, denn eine innere Blutung erkennst du nur an ihren Folgen.']],
-  geraet:[[O2,'Maske, 8–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck'],[MON,ENG]],
+  geraet:[[O2,'Maske, 8–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck']],
   merke:'Die Knierolle entspannt die Bauchdecke und lindert den Schmerz.' },
 
 { id:'poly', g:'trauma', t:'Polytrauma', quelle:'29', m:'monitor:hf=128,rr=82/50,spo2=90,af=26',
@@ -224,7 +224,7 @@ const KAPITEL = [
   text:`<p>Nach Tscherne ist ein Polytrauma die <b>gleichzeitige</b> Verletzung mehrerer Körperregionen, wobei mindestens eine Verletzung <b>oder die Kombination</b> lebensbedrohlich ist. Zwei gebrochene Finger sind also kein Polytrauma.</p>`,
   tunTitel:'So gehst du vor', marken:'xABCDE',
   tun:[['Lebensbedrohliche Blutung','Zuerst stillen.'],['Atemweg','HWS ruhigstellen, Absaugung bereithalten.'],['Belüftung','Atmung beurteilen, abhören, SpO₂ messen, Sauerstoff geben.'],['Kreislauf','Radialispuls tasten, Blutungen suchen, HF und RR messen, venöser Zugang.'],['Gehirn','Bewusstsein, Pupillen, Blutzucker.'],['Ganzer Körper','Entkleiden, Bodycheck, Brüche ruhigstellen, warm halten.']],
-  extra:`<p>Am Ende entscheidest du: <b>kritisch oder nicht kritisch?</b> Danach läuft die Überwachung weiter. Eine gründliche SAMPLER-Anamnese folgt erst, wenn Zeit ist.</p><h2>Beckenschlinge</h2><p>Bei einem gebrochenen Becken können bis zu 5 Liter Blut verloren gehen. Die Schlinge drückt es zusammen und bremst die Blutung.</p>{{video:beckenschlinge}}`,
+  extra:`<p>Am Ende entscheidest du: <b>kritisch oder nicht kritisch?</b> Danach läuft die Überwachung weiter. Eine gründliche SAMPLER-Anamnese folgt erst, wenn Zeit ist.</p><h2>Beckenschlinge</h2><p>Bei einem gebrochenen Becken können bis zu 5 Liter Blut verloren gehen. Die Schlinge drückt es zusammen und bremst die Blutung.</p><details class="mehr"><summary>Video: Beckenschlinge anlegen</summary>{{video:beckenschlinge}}</details>`,
   merke:'Jedes Problem sofort behandeln, dann erst der nächste Buchstabe.' },
 
 { id:'klemm', g:'trauma', t:'Eingeklemmt im Fahrzeug', quelle:'30',
@@ -247,7 +247,7 @@ const KAPITEL = [
   text:`<p>Zuerst muss die Hitze weg, sonst schädigt sie das Gewebe weiter. Über große Wundflächen verliert der Körper viel Flüssigkeit, deshalb droht ein Schock.</p>`,
   zeichenTitel:'Drei Grade', zeichen:['<b>Grad I:</b> Rötung, Schwellung','<b>Grad II:</b> Blasen','<b>Grad III:</b> Verkohlung'],
   tun:[['Eigenschutz','Du darfst nicht selbst Feuer fangen.'],['Löschen','Löschdecke nur im Liegen. Mit dem Feuerlöscher nie ins Gesicht.'],['Hitze stoppen','Bei Verbrühung die heiße Kleidung ausziehen und abkühlen.'],['Schocklage','Wenn nichts dagegen spricht.'],['Wunden versorgen','Dazu ABCDE und SAMPLER.']],
-  geraet:[[O2,'Maske, 8–12 l/min'],[INF,'<b>zwei</b> vorbereiten, zügig infundieren'],[MON,ENG]],
+  geraet:[[O2,'Maske, 8–12 l/min'],[INF,'<b>zwei</b> vorbereiten, zügig infundieren']],
   extra:`<h2>Die 9er-Regel</h2>{{neuner}}<p>So schätzt du beim Erwachsenen die verbrannte Körperoberfläche (KOF): Kopf 9 %, je Arm 9 %, Rumpf vorn 18 %, Rumpf hinten 18 %, je Bein 18 %, Genitalbereich 1 %. Zusammen 100 %.</p>`,
   merke:'Fast alles ist 9 oder 18: Kopf und Arm 9, Bein, Brust mit Bauch und Rücken je 18.',
   hinweis:'Ergänzung: Gekühlt werden nur kleine Flächen mit handwarmem bis kühlem Wasser, kein Eis. Großflächiges Kühlen führt zur Unterkühlung. Eingebrannte Kleidung bleibt auf der Haut.' },
@@ -265,7 +265,7 @@ const KAPITEL = [
   text:`<p>Gifte gelangen über Mund, Lunge oder Haut in den Körper. Die Zeichen sind sehr verschieden. Darum zählt vor allem das Drumherum: <b>Was</b> wurde <b>wann</b> und in welcher <b>Menge</b> aufgenommen?</p>`,
   zeichen:['Übelkeit, Erbrechen, Durchfall','Atemnot','Bewusstseinseintrübung','Schockzeichen'],
   tun:[['Eigenschutz','Nicht selbst einatmen oder berühren.'],['Ursache beseitigen','Zum Beispiel den Patienten an die frische Luft bringen.'],['Lagern','Nach Wunsch und Beschwerden.'],['Giftreste sichern','Verpackung und Erbrochenes für die Klinik aufheben.'],['Giftnotruf','Giftinformation Bayern: <a href="tel:+498919240">089 19240</a>.'],['ABCDE und SAMPLER','Bewusstsein und Atmung wiederholt prüfen.']],
-  geraet:[[O2,'Maske, 6–15 l/min'],[INF,'vorbereiten, Tempo nach Blutdruck'],[MON,ENG]],
+  geraet:[[O2,'Maske, 6–15 l/min'],[INF,'vorbereiten, Tempo nach Blutdruck']],
   achtung:'Bei verschlucktem Gift kein Erbrechen auslösen und nicht verdünnen. Ätzendes würde die Speiseröhre ein zweites Mal verletzen.',
   merke:'Was, wann, wie viel? Diese drei Antworten braucht der Giftnotruf.' },
 
