@@ -2,12 +2,9 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
-import { WebGLPathTracer, GradientEquirectTexture } from 'three-gpu-pathtracer';
-const P = new URLSearchParams(location.search), name = P.get('s'), N = +(P.get('n') || 0), W = +(P.get('w') || 640), H = +(P.get('h') || 640);
-const C = { gruen: '#00854f', dunkel: '#0b3b2b', weiss: '#fafaf6', rot: '#d8343a', rosa: '#ef8f8d', orange: '#f0762b', gelb: '#ffc91f', grau: '#c3ccc8', schwarz: '#1f2a26', blau: '#7cc4ee', eis: '#cdeefc', knochen: '#fbf1dd', binde: '#f6efe2', hell: '#dfeee7' };
-const V = P.get('v') || '';
-const mat = (c, r = .42, x = {}) => V.includes('s') ? new T.MeshStandardMaterial({ color: c, roughness: r, ...x }) : new T.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: .35, clearcoatRoughness: .3, ...x });
-const S = new T.Scene(); const g = new T.Group(); S.add(g);
+const C = { gruen: '#00854f', dunkel: '#0b3b2b', weiss: '#fafaf6', rot: '#de3138', rosa: '#f2a09c', orange: '#f0762b', gelb: '#ffc91f', grau: '#c3ccc8', schwarz: '#1f2a26', blau: '#7cc4ee', eis: '#cdeefc', knochen: '#fbf1dd', binde: '#f6efe2', hell: '#dfeee7' };
+const mat = (c, r = .42, x = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: .35, clearcoatRoughness: .3, ...x });
+const g = new T.Group();
 const add = (geo, c, p = [0, 0, 0], rot = [0, 0, 0], par = g, r) => { const m = new T.Mesh(geo, typeof c === 'string' ? mat(c, r) : c); m.position.set(...p); m.rotation.set(...rot); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
 const box = (w, h, d, r = .06) => new RoundedBoxGeometry(w, h, d, 6, r), cyl = (r, h, r2 = r) => new T.CylinderGeometry(r, r2, h, 64), kug = r => new T.SphereGeometry(r, 48, 32), tor = (R, r, a = Math.PI * 2) => new T.TorusGeometry(R, r, 24, 96, a);
 const tube = (pts, r) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), 160, r, 20);
@@ -28,7 +25,7 @@ let grund = '#cfe8dc', cam = [3.2, 2.9, 6.2], ziel = [0, 1.05, 0], fov = 31;
 const SZ = {
   grund() { const x = grp([-.15, 1.22, -.2], [-.2, .22, 0]); add(box(1.75, 2.35, .14, .1), C.gruen, [0, 0, 0], [0, 0, 0], x); add(box(1.5, 2, .05, .02), C.weiss, [0, -.07, .09], [0, 0, 0], x, .7); add(box(.75, .24, .16, .06), C.grau, [0, 1.08, .1], [0, 0, 0], x, .22); add(tor(.13, .045), C.grau, [0, 1.24, .1], [0, 0, 0], x, .22);
     [[.52, C.gruen], [.02, C.gruen], [-.48, C.orange]].forEach(([y, c], i) => { add(box(.27, .27, .07, .05), c, [-.48, y, .13], [0, 0, 0], x); if (i < 2) haken(.24, x, C.weiss, [-.48, y - .01, .18]); add(box(.72, .09, .04, .02), C.grau, [.18, y + .06, .13], [0, 0, 0], x); add(box(.46, .07, .04, .02), C.hell, [.05, y - .09, .13], [0, 0, 0], x); });
-    add(tube([[1.0, .1, 1.35], [.55, .1, 1.5], [.1, .1, 1.15], [-.6, .1, 1.0], [-1.1, .1, 1.1], [-1.25, .1, .6]], .075), C.schwarz); add(cyl(.3, .15), C.grau, [1.05, .1, 1.35], [0, 0, 0], g, .2); add(cyl(.22, .19), C.orange, [1.05, .12, 1.35]); },
+    add(tube([[1.0, .1, 1.35], [.6, .08, 1.62], [.15, .08, 1.3], [-.35, .08, 1.12]], .062), C.schwarz); [-1, 1].forEach(s => { add(tube([[-.35, .08, 1.12], [-.6, .09, 1.12 + s * .16], [-.95, .1, 1.1 + s * .3], [-1.3, .12, 1.05 + s * .17]], .045), C.grau, [0, 0, 0], [0, 0, 0], g, .22); add(kug(.075), C.schwarz, [-1.33, .13, 1.04 + s * .155]); }); add(cyl(.3, .15), C.grau, [1.05, .1, 1.35], [0, 0, 0], g, .2); add(cyl(.22, .19), C.orange, [1.05, .12, 1.35]); },
   leben() { grund = '#9fd6b9'; const x = grp([-.2, 1.0, -.1], [-.1, .3, 0]); add(box(2.1, 1.75, .75, .2), C.weiss, [0, 0, 0], [0, 0, 0], x); add(box(1.86, 1.5, .1, .1), C.gruen, [0, 0, .36], [0, 0, 0], x); add(tube([[-.5, .8, 0], [-.45, 1.18, 0], [0, 1.24, 0], [.45, 1.18, 0], [.5, .8, 0]], .1), C.schwarz, [0, 0, 0], [0, 0, 0], x);
     add(ex(herz(.58), .12, .06), C.weiss, [0, -.02, .5], [0, 0, 0], x); add(ex(blitz(.36), .06, .02), C.orange, [0, .02, .67], [0, 0, 0], x);
     [[.55, 1.45, .25], [1.45, .75, -.35]].forEach(([a, b, r]) => { const q = grp([a, .06, b], [0, r, 0]); add(box(.72, .07, .5, .03), C.weiss, [0, 0, 0], [0, 0, 0], q); add(box(.5, .05, .3, .02), C.orange, [0, .035, 0], [0, 0, 0], q); });
@@ -51,29 +48,6 @@ const SZ = {
   start() { grund = '#bfe3d0'; cam = [3.0, 2.7, 7.4]; ziel = [.3, .95, 0]; const x = grp([-.55, .96, -.2], [0, .28, 0]); add(box(2.5, 1.75, .95, .22), C.gruen, [0, 0, 0], [0, 0, 0], x); add(box(2.54, .1, .99, .04), C.dunkel, [0, .32, 0], [0, 0, 0], x); add(tube([[-.42, .85, 0], [-.38, 1.16, 0], [.38, 1.16, 0], [.42, .85, 0]], .09), C.dunkel, [0, 0, 0], [0, 0, 0], x); add(cyl(.56, .1), C.weiss, [0, -.12, .48], [Math.PI / 2, 0, 0], x); kreuz(.66, x, C.gruen, [0, -.12, .56], .08); [-.8, .8].forEach(a => add(box(.24, .32, .08, .04), C.grau, [a, .32, .5], [0, 0, 0], x, .2));
     uhr([1.55, .74, .35], [-.05, -.02, 0], .6); rolle([.75, .47, 1.3], [0, .1, 0], .86); const q = grp([-.75, .07, 1.35], [0, .3, 0]); add(box(1.05, .07, .36, .035), C.orange, [0, 0, 0], [0, 0, 0], q); add(box(.36, .06, .3, .02), C.binde, [0, .03, 0], [0, 0, 0], q); }
 };
-await SZ[name]();
-// nahtloser Hintergrund
-const prof = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI / 2; prof.push([-4 - Math.sin(a) * 3, 3 - Math.cos(a) * 3]); }
-const pl = [[14, 0], ...prof, [-7, 16]], v = [], ix = []; pl.forEach(([z, y]) => v.push(-22, y, z, 22, y, z)); for (let i = 0; i < pl.length - 1; i++) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute(v, 3)); bg.setIndex(ix); bg.computeVertexNormals(); bg.setAttribute('uv', new T.Float32BufferAttribute(new Array(pl.length * 4).fill(0), 2));
-const boden = new T.Mesh(bg, new T.MeshStandardMaterial({ color: grund, roughness: 1, side: T.DoubleSide })); boden.receiveShadow = true; S.add(boden);
-const K = new T.PerspectiveCamera(fov, W / H, .1, 100); K.position.set(...cam); K.lookAt(...ziel); K.updateMatrixWorld();
-const R = new T.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H); document.body.append(R.domElement);
-R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.autoClear = false;
-const licht = () => { const d = new T.DirectionalLight('#fff', 1); d.castShadow = true; d.shadow.mapSize.set(1024, 1024); const c = d.shadow.camera; c.left = c.bottom = -3.6; c.right = c.top = 3.6; c.near = 1; c.far = 22; d.shadow.bias = -.0008; d.shadow.normalBias = .03; d.target.position.set(0, .8, 0); S.add(d, d.target); return d; };
-const key = licht(), sky = licht(); key.color.set('#fff1df'); key.intensity = 2.1; sky.color.set('#eef4ff'); sky.intensity = 2.9; S.add(new T.HemisphereLight('#ffffff', grund, .5));
-const rt = new T.WebGLRenderTarget(W, H, { type: T.HalfFloatType, samples: 4 }), sum = new T.WebGLRenderTarget(W, H, { type: T.FloatType });
-const Q = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), qs = new T.Scene(), vs = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
-const add1 = new T.ShaderMaterial({ uniforms: { t: { value: rt.texture }, k: { value: 1 / N } }, vertexShader: vs, fragmentShader: 'uniform sampler2D t;uniform float k;varying vec2 u;void main(){gl_FragColor=vec4(min(texture2D(t,u).rgb,vec3(6.))*k,1.);}', blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, depthTest: false, depthWrite: false });
-const aus = new T.ShaderMaterial({ uniforms: { t: { value: sum.texture } }, vertexShader: vs, fragmentShader: 'uniform sampler2D t;varying vec2 u;void main(){gl_FragColor=vec4(texture2D(t,u).rgb,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}', depthTest: false });
-const qm = new T.Mesh(new T.PlaneGeometry(2, 2), add1); qm.frustumCulled = false; qs.add(qm);
-const hal = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, t0 = performance.now(), gl = R.getContext();
-R.setRenderTarget(sum); R.setClearColor(0, 0); R.clear();
-for (let i = 1; i <= N; i++) { const a = hal(i, 2), b = hal(i, 3), c = hal(i, 5), e = hal(i, 7);
-  const rr = Math.sqrt(c) * 2.1, w = e * 6.2832; key.position.set(-5 + Math.cos(w) * rr, 8 + Math.sin(w) * rr * .4, 5.5 + Math.sin(w) * rr);
-  const y = .08 + .92 * a, q = Math.sqrt(1 - y * y), ph = b * 6.2832; sky.position.set(Math.cos(ph) * q * 10, .8 + y * 10, Math.sin(ph) * q * 10);
-  K.setViewOffset(W, H, hal(i, 11) - .5, hal(i, 13) - .5, W, H);
-  R.setRenderTarget(rt); R.clear(); R.render(S, K); qm.material = add1; R.setRenderTarget(sum); R.render(qs, Q);
-  if (i % 12 === 0) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, new Float32Array(4)); await new Promise(r => setTimeout(r)); } }
-R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05; qm.material = aus; R.setRenderTarget(null); R.clear(); R.render(qs, Q); window.info = [N, Math.round(performance.now() - t0)];
-window.bild = R.domElement.toDataURL('image/png'); window.fertig = true;
+const n = new URLSearchParams(location.search).get('s');
+export const MOTIVE = Object.fromEntries(Object.keys(SZ).map(k => [k, { w: k === 'start' ? 1.35 : 1, rad: 3.4, mitte: .8, get cam() { return cam; }, get ziel() { return ziel; }, get fov() { return fov - (['grund', 'pruefung'].includes(n) ? 0 : 2); }, bau: async () => [g] }]));
+if (SZ[n]) await SZ[n]();

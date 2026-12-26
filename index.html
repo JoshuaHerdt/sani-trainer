@@ -4,24 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sani-Trainer</title>
-<meta name="description" content="Lern-App für die Ausbildung zum Sanitätshelfer: Lernen, Üben, Prüfung.">
-<meta name="theme-color" content="#00734a">
+<meta name="description" content="Lern-App für die Ausbildung zum Sanitätshelfer: Tagesplan, Kapitel, Übungsfragen und Prüfung.">
+<meta name="theme-color" content="#f3f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1613" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/icon-180.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <header class="kopf">
-  <a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fff"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7Z" fill="#00734a"/></svg>Sani-Trainer</a>
-  <nav aria-label="Hauptmenü"><a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Start</a><a href="#/lernen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Lernen</a><a href="#/ueben"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5.5-6.5"/></svg>Üben</a><a href="#/faelle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h12v10H2zM14 10h4l4 4v3h-8M8 9.5v5M5.5 12h5"/><circle cx="6.5" cy="18" r="1.800"/><circle cx="17.5" cy="18" r="1.800"/></svg>Einsätze</a><a href="#/pruefung"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9.5M9.5 3h5M12 3v3.5"/></svg>Prüfung</a></nav>
+  <a class="logo" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#00734a" stroke="none"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6Z" fill="#fff" stroke="none"/></svg>Sani-Trainer</a>
+  <nav class="tabs" aria-label="Hauptmenü">
+    <a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-5"/></svg>Heute</a>
+    <a href="#/lernen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Lernen</a>
+    <a href="#/ueben"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg>Üben</a>
+    <a href="#/pruefung"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9.5M9.5 3h5M12 3v3.5"/></svg>Prüfung</a>
+  </nav>
+  <a class="rad" href="#/mehr" aria-label="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg></a>
 </header>
 <main id="app" tabindex="-1"><noscript>Diese App braucht JavaScript.</noscript></main>
-<script src="data/lernen.js"></script>
-<script src="data/fragen.js"></script>
-<script src="data/faelle.js"></script>
-<script src="js/media.js"></script>
-<script src="js/logik.js"></script>
-<script src="js/app.js"></script>
+<script src="data/lernen.js?v=5"></script>
+<script src="data/fragen.js?v=5"></script>
+<script src="data/faelle.js?v=5"></script>
+<script src="js/media.js?v=5"></script>
+<script src="js/logik.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
