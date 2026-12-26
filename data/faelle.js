@@ -49,7 +49,7 @@ const FAELLE = [
     [1,'Herzdruckmassage beginnen, Kollege meldet die Reanimation und holt den AED','Du drückst fest in der Mitte der Brust.'],
     [0,'Seitenlage, er schnappt ja noch nach Luft','Schnappatmung ist ein Zeichen des Kreislaufstillstands. Ohne Druckmassage fehlt dem Gehirn Sauerstoff.'],
     [0,'Noch einmal eine Minute lang die Atmung beobachten','Jede Minute ohne Druckmassage senkt die Überlebenschance.'] ]},
-  { lage:'Der Kollege kommt mit dem AED zurück.', m:'hdm', f:'Wie arbeitet ihr zusammen?', e:'Die Druckmassage läuft weiter, während der andere die Elektroden klebt. Pause nur für Analyse und Schock.', a:[
+  { lage:'Der Kollege kommt mit dem AED zurück.', m:'film:hdm', f:'Wie arbeitet ihr zusammen?', e:'Die Druckmassage läuft weiter, während der andere die Elektroden klebt. Pause nur für Analyse und Schock.', a:[
     [1,'Du drückst weiter, er klebt die Elektroden','Der AED startet die Analyse. Niemand berührt den Patienten.'],
     [0,'Ihr macht beide Pause und lest die Anleitung','In der Pause fließt kein Blut zum Gehirn.'],
     [0,'Erst nach zehn Minuten Druckmassage den AED einschalten','Der AED soll so früh wie möglich eingesetzt werden.'] ]},
