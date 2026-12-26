@@ -1,0 +1,2 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">import { AUGEN } from './augen.js'; import { DINGE } from './dinge.js'; import { aufnahme } from './aufnahme.js'; const q = new URLSearchParams(location.search), Z = { ...AUGEN, ...DINGE }[q.get('s')]; await aufnahme(Z, +(q.get('n') || 40), +(q.get('w') || 800), q.get('i')); </script>

@@ -62,7 +62,7 @@ function lernen(offen) {
     <ul class="zeilen">${l.map(x => { const da = S.gelesen.includes(x.id), f = fragenVon(x.id), s = sicher(f); return zeile({ h: '#/lernen/' + x.id, t: x.t, d: x === k ? 'Als Nächstes' : da ? `${s} von ${f.length} Fragen sicher` : 'Noch offen', vor: `<i class="kreis ${da ? 'ok' : x === k ? 'dran' : ''}">${da ? icon('haken') : ''}</i>` }); }).join('')}</ul></details>`; }).join('')}`);
 }
 const feld = (m, t = BILDTEXT[m]) => m ? `<figure class="bild"><div class="feld">${media(m)}</div>${t ? `<figcaption>${t}</figcaption>` : ''}</figure>` : '';
-const tabelle = t => t ? `<div class="tab ${t.kopf.length > 3 ? 'eng' : ''}"><table><thead><tr>${t.kopf.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map(z => `<tr>${z.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+const tabelle = t => t ? `<div class="tab"><table><thead><tr>${t.kopf.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map(z => `<tr>${z.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
 const box = (t, x, c = '') => x ? `<div class="box ${c}"><b>${t}</b>${x}</div>` : '';
 const fuelle = h => (h || '').replace(/\{\{(.+?)\}\}/g, (_, n) => feld(n));
 const punkte = (t, l) => l ? `<h2>${t}</h2><ul class="punkte">${l.map(x => `<li>${x}</li>`).join('')}</ul>` : '';

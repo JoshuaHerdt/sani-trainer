@@ -1,0 +1,8 @@
+node_modules/
+out2/
+fertig/
+chr*/
+*.txt
+*.png
+*.jpg
+blatt.html

@@ -1,13 +1,15 @@
 # Sani-Trainer
 
-Lern-App für die Ausbildung zum Sanitätshelfer, aufgebaut wie eine Führerschein-Lern-App.
+Lern-App für die Ausbildung zum Sanitätshelfer, aufgebaut wie eine Führerschein-Lern-App: <https://joshuaherdt.github.io/sani-trainer/>
 
-- **Lernen:** 29 Kapitel, einfach erklärt, mit Zeichnungen, Animationen, Fotos und Video
-- **Üben:** 30 Fragen mit sofortiger Auflösung. Jede Frage hat eine Stufe von 0 bis 5: Richtige kommen erst nach 1, 3, 7, 14 und 30 Tagen wieder, falsche sofort. Dazu gibt es Lernpunkte und Level. Auch nach Thema, nur Fehler oder nur markierte
-- **Fallbeispiele:** fünf Einsätze mit Entscheidungen, Folgen und Nachbesprechung (`data/faelle.js`)
-- **Prüfung:** 30 Fragen, 45 Minuten, Fehlerpunkte. Bestanden mit höchstens 10 Fehlerpunkten, aber nicht mit zwei falschen 5-Punkte-Fragen
+- **Heute:** ein kurzer Tagesplan. Erst fällige Fragen wiederholen, dann ein neues Kapitel mit Kurz-Check. Mit Prüfungstermin verteilt die App die Kapitel passend auf die Tage
+- **Lernen:** 29 kurze Kapitel mit 3D-Bildern, Animationen, Fotos und Videos
+- **Üben:** gemischte Runden, Schwachstellen, einzelne Themen und fünf Einsätze zum Entscheiden
+- **Prüfung:** 30 Fragen, 45 Minuten. Bestanden mit höchstens 10 Fehlerpunkten, aber nicht mit zwei falschen 5-Punkte-Fragen
 
-217 Fragen mit Mehrfachauswahl, Zahleneingabe, Bildern, Videos und Tonaufnahmen. Der Lernstand bleibt im Browser, es gibt kein Konto und keine Datenübertragung. Über HTTPS lässt sich die App auf dem Handy installieren und offline nutzen.
+**Wiederholung:** Jede Frage hat eine Stufe von 0 bis 5. Richtig beantwortet kommt sie erst nach 2, 5, 10, 20 und 40 Tagen wieder, falsch beantwortet noch in derselben Runde. Ab Stufe 2 gilt sie als sicher.
+
+245 Fragen mit Auswahl, Zahleneingabe und Reihenfolge. Der Lernstand bleibt im Browser, es gibt kein Konto und keine Datenübertragung. Er lässt sich in den Einstellungen als Datei sichern. Auf dem Handy lässt sich die App installieren und offline nutzen.
 
 ## Starten
 
@@ -15,18 +17,18 @@ Lern-App für die Ausbildung zum Sanitätshelfer, aufgebaut wie eine Führersche
 
 ## Mit GitHub Pages veröffentlichen
 
-Im Repository unter **Settings → Pages** als Quelle „Deploy from a branch“, Branch `main`, Ordner `/ (root)` wählen.
+Im Repository unter **Settings → Pages** als Quelle „Deploy from a branch“, Branch `main`, Ordner `/ (root)` wählen. Bei Änderungen an CSS, JavaScript oder Daten die Version `?v=5` in `index.html` und `sw.js` sowie den Speichernamen in `sw.js` erhöhen.
 
 ## Fragen ergänzen
 
 In `data/fragen.js` eine Zeile hinzufügen:
 
 ```js
-F('schock', 5, 'Fragetext?', ['+richtig', '-falsch', '-falsch'], 'Erklärung', 'pose:schock');
-F('neuro', 4, 'Zahlenfrage?', { zahl: 15, einheit: 'Punkte' }, 'Erklärung');
+F('eigene-id', 'schock', 5, 'Fragetext?', ['+richtig', '-falsch // Warum falsch', '-falsch', '-falsch'], 'Erklärung', 'pose:schock');
+F('noch-eine-id', 'neuro', 4, 'Zahlenfrage?', { zahl: 15, einheit: 'Punkte' }, 'Erklärung');
 ```
 
-Die Reihenfolge ist: Kapitel, Fehlerpunkte (2–5), Frage, Antworten, Erklärung, Medium (freiwillig). Lerntexte stehen in `data/lernen.js`, Zeichnungen in `js/media.js`. Prüfen mit `node test/test.js`.
+Die Reihenfolge ist: feste ID, Kapitel, Fehlerpunkte (2–5), Frage, Antworten, Erklärung, Medium (freiwillig). An der ID hängt der Lernstand, sie darf sich nie ändern. Lerntexte stehen in `data/lernen.js`, Einsätze in `data/faelle.js`, Bilder und Filme in `js/media.js`. Prüfen mit `node test/test.js`.
 
 ## Hinweise und Quellen
 
@@ -64,6 +66,6 @@ Medien von Wikimedia Commons, verkleinert oder umgewandelt:
 | `stridor.mp3` | [Natural Philo / James Heilman](https://commons.wikimedia.org/wiki/File:Stridor_NP_OGG_2.ogg) | CC BY-SA 3.0 |
 | `rasseln.mp3` | [James Heilman](https://commons.wikimedia.org/wiki/File:Crackles_pneumoniaO.ogg) | CC BY-SA 3.0 |
 
-## 3D-Motive
+## 3D-Bilder
 
-Die Motive in `media/motiv/` sind mit three.js modelliert und gerendert, der Quelltext der Szenen liegt in `werkzeug/motive.js`. Die App selbst braucht three.js nicht.
+Alle Bilder und Animationen in `media/3d/` sind eigene Modelle, gebaut und gerendert mit three.js. Der Quelltext liegt in `werkzeug/`. Neu rendern (macOS mit Chrome, ffmpeg und cwebp): in `werkzeug/` einmal `npm install three` ausführen, dann `zsh alles.sh` und `zsh kodiere.sh`. Die App selbst braucht three.js nicht.

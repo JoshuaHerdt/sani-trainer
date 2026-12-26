@@ -77,7 +77,7 @@ const KAPITEL = [
   kern:'Das Bewusstsein in Punkte fassen und den Pupillen ins Licht sehen.',
   titel:'Die Glasgow-Coma-Skala (GCS)',
   text:`<p>Mit der GCS beschreibst du das Bewusstsein so, dass jeder dasselbe versteht. Du bewertest Augen, Sprache und Bewegung und zählst jeweils die <b>beste</b> Reaktion. Das Maximum ist <b>15</b>, das Minimum <b>3</b>, denn auch „keine Antwort“ gibt einen Punkt.</p>`,
-  tabelle:{ kopf:['Punkte','Augen öffnen','Sprache','Bewegung'], zeilen:[['6','','','befolgt Aufforderung'],['5','','orientiert','gezielte Schmerzabwehr'],['4','spontan','verwirrt','normale Beugeabwehr'],['3','auf Ansprache','„Wortsalat“','Beugesynergismen'],['2','auf Schmerzreiz','unspezifische Laute','Strecksynergismen'],['1','keine Antwort','keine Antwort','keine Antwort']]},
+  tabelle:{ kopf:['Pkt.','Augen öffnen','Sprache','Bewegung'], zeilen:[['6','','','befolgt Aufforderung'],['5','','orientiert','gezielte Schmerzabwehr'],['4','spontan','verwirrt','normale Beugeabwehr'],['3','auf Ansprache','„Wortsalat“','Beugesynergismen'],['2','auf Schmerzreiz','unspezifische Laute','Strecksynergismen'],['1','keine Antwort','keine Antwort','keine Antwort']]},
   extra:`<h2>Pupillen</h2><p>Leuchtest du in ein Auge, müssen sich <b>beide</b> Pupillen zügig verengen. <b>Miosis</b> heißt die enge, <b>Mydriasis</b> die weite Pupille. Unterschiedlich große Pupillen können auf einen Schaden im Gehirn hinweisen.</p>
   <h2>Bewusstseinsgrade</h2><ul class="punkte"><li><b>somnolent:</b> schläfrig</li><li><b>soporös:</b> nur durch Schmerzreiz erweckbar</li><li><b>komatös:</b> tief bewusstlos</li></ul>`,
   merke:'Augen 4, Sprache 5, Motorik 6. Und: Miosis ist das kürzere Wort und die kleinere Pupille.' },
