@@ -17,7 +17,7 @@ Lern-App für die Ausbildung zum Sanitätshelfer, aufgebaut wie eine Führersche
 
 ## Mit GitHub Pages veröffentlichen
 
-Im Repository unter **Settings → Pages** als Quelle „Deploy from a branch“, Branch `main`, Ordner `/ (root)` wählen. Bei Änderungen an CSS, JavaScript oder Daten die Version `?v=5` in `index.html` und `sw.js` sowie den Speichernamen in `sw.js` erhöhen.
+Im Repository unter **Settings → Pages** als Quelle „Deploy from a branch“, Branch `main`, Ordner `/ (root)` wählen. Bei Änderungen an CSS, JavaScript oder Daten die Version hinter `?v=` in `index.html` und `sw.js` sowie den Speichernamen in `sw.js` erhöhen.
 
 ## Fragen ergänzen
 
