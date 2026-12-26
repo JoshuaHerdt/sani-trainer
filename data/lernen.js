@@ -73,7 +73,7 @@ const KAPITEL = [
   merke:'30-mal drücken, 2-mal beatmen. Schnappatmung ist keine normale Atmung, im Zweifel drücken.',
   hinweis:'Ergänzung, steht nicht im Skript: Drucktiefe 5 bis 6 cm, Frequenz 100 bis 120 pro Minute, Druckpunkt in der Mitte der Brust. Den Brustkorb nach jedem Druck ganz entlasten.' },
 
-{ id:'neuro', g:'leben', t:'Bewusstsein und Pupillen', quelle:'13', m:'pupillen:licht', decke:true,
+{ id:'neuro', g:'leben', t:'Bewusstsein und Pupillen', quelle:'13', m:'film:licht', decke:true,
   kern:'Das Bewusstsein in Punkte fassen und den Pupillen ins Licht sehen.',
   titel:'Die Glasgow-Coma-Skala (GCS)',
   text:`<p>Mit der GCS beschreibst du das Bewusstsein so, dass jeder dasselbe versteht. Du bewertest Augen, Sprache und Bewegung und zählst jeweils die <b>beste</b> Reaktion. Das Maximum ist <b>15</b>, das Minimum <b>3</b>, denn auch „keine Antwort“ gibt einen Punkt.</p>`,
@@ -121,7 +121,7 @@ const KAPITEL = [
   extra:`<h2>Angina pectoris</h2><p>„Brustenge“ ist ein anfallsartiger Schmerz durch <b>verengte</b> Herzkranzgefäße. Sie kann einen Infarkt ankündigen. Die Grunderkrankung heißt <b>koronare Herzkrankheit (KHK)</b>.</p>`,
   merke:'Sitzen statt Schocklage. Sauerstoff nur, wenn er wirklich fehlt.' },
 
-{ id:'hypertonie', g:'innere', t:'Bluthochdruck (Hypertonie)', quelle:'18', m:'monitor:hf=96,rr=235/125,spo2=95,af=18',
+{ id:'hypertonie', g:'innere', t:'Bluthochdruck (Hypertonie)', quelle:'18', m:'monitor:hf=96,rr=235/125,spo2=95,af=18', mt:'Blutdruck 235/125: gefährlich hoch',
   kern:'Über 220 mit Beschwerden ist ein Notfall, ohne Beschwerden eine Krise.',
   text:`<p>Bluthochdruck selbst spürt man oft nicht. Gefährlich wird es, wenn der Druck sehr hoch ist und <b>Organe</b> darunter leiden. Genau das trennt die Krise vom Notfall.</p>`,
   zeichen:['Kopfschmerzen','Nasenbluten','Sehstörungen','Atemnot','neurologische Störungen'],
@@ -177,7 +177,7 @@ const KAPITEL = [
   geraet:[[O2,'Maske, 8–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck']],
   merke:'Mit Schockzeichen flach auf die Seite, ohne 30° hoch mit Knierolle.' },
 
-{ id:'hypogly', g:'innere', t:'Unterzucker (Hypoglykämie)', quelle:'34', m:'bz:42',
+{ id:'hypogly', g:'innere', t:'Unterzucker (Hypoglykämie)', quelle:'34', m:'bz:42', mt:'42 mg/dl sind viel zu wenig, normal sind 70 bis 110',
   kern:'Dem Gehirn fehlt der Treibstoff: messen und Zucker geben.',
   text:`<p>Das Gehirn lebt fast nur von Zucker. Fällt der Blutzucker unter den Normbereich von 70 bis 110 mg/dl, wird der Patient unruhig, verwirrt und schließlich bewusstlos. Gefährdet sind vor allem Menschen mit Diabetes, oft nach Anstrengung oder einer ausgelassenen Mahlzeit.</p>`,
   zeichen:['Heißhunger','Unruhe, Verwirrtheit','Kopfschmerzen','Bewusstseinseintrübung','Schockzeichen','oft nach Anstrengung'],
@@ -205,7 +205,7 @@ const KAPITEL = [
 
 { id:'thorax', g:'trauma', t:'Verletzter Brustkorb (Thorax)', quelle:'25', m:'foto:pneumothorax',
   kern:'Oberkörper frei machen, aufrecht setzen, Atmung im Blick behalten.',
-  text:`<p>Gebrochene Rippen können die Lunge anstechen. Gelangt Luft zwischen Lunge und Brustwand, fällt die Lunge zusammen (<b>Pneumothorax</b>). Auf dieser Seite hörst du dann <b>kein oder nur ein schwaches Atemgeräusch</b>. Im Bild ist links die gesunde und rechts die zusammengefallene Lunge zu sehen.</p>`,
+  text:`<p>Gebrochene Rippen können die Lunge anstechen. Gelangt Luft zwischen Lunge und Brustwand, fällt die Lunge zusammen (<b>Pneumothorax</b>). Auf dieser Seite hörst du dann <b>kein oder nur ein schwaches Atemgeräusch</b>. </p>`,
   zeichen:['Schmerzen beim Atmen','fehlendes oder schwaches Atemgeräusch','Brustkorb bewegt sich ungleich','Wunden, Auswurf','Zyanose, Schockzeichen','Bewusstseinseintrübung'],
   tun:[['Oberkörper entkleiden','Sonst übersiehst du die Verletzung.'],['Aufrecht hinsetzen','Das erleichtert die Atmung. Ausnahme Polytrauma: ruhigstellen und flach lagern.'],['Wunden versorgen','Dazu Bodycheck und Frischluft.'],['ABCDE und SAMPLER','Beide Seiten abhören und vergleichen.']],
   geraet:[[O2,'Maske, 12–15 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck']],
@@ -219,7 +219,7 @@ const KAPITEL = [
   geraet:[[O2,'Maske, 8–12 l/min'],[INF,'ein bis zwei vorbereiten, Tempo nach Blutdruck']],
   merke:'Die Knierolle entspannt die Bauchdecke und lindert den Schmerz.' },
 
-{ id:'poly', g:'trauma', t:'Polytrauma', quelle:'29', m:'monitor:hf=128,rr=82/50,spo2=90,af=26',
+{ id:'poly', g:'trauma', t:'Polytrauma', quelle:'29', m:'monitor:hf=128,rr=82/50,spo2=90,af=26', mt:'Schneller Puls, niedriger Blutdruck: Schock',
   kern:'Mehrere Verletzungen zugleich, mindestens eine oder ihre Kombination ist lebensbedrohlich.',
   text:`<p>Nach Tscherne ist ein Polytrauma die <b>gleichzeitige</b> Verletzung mehrerer Körperregionen, wobei mindestens eine Verletzung <b>oder die Kombination</b> lebensbedrohlich ist. Zwei gebrochene Finger sind also kein Polytrauma.</p>`,
   tunTitel:'So gehst du vor', marken:'xABCDE',
@@ -234,7 +234,7 @@ const KAPITEL = [
   extra:`<h2>Basisversorgung in unter 3 Minuten</h2><ul class="punkte"><li>HWS ruhigstellen</li><li>O₂ über Maske 12–15 l</li><li>Blutung stillen</li><li>Bodycheck und neurologischer Status</li></ul><p>Der <b>Notarzt</b> wägt ab: schnelle Rettung im Zeitfenster bis 20 Minuten oder schonende Rettung mit mehr Zeit.</p>`,
   merke:'Keine Reaktion oder kein guter Radialispuls: sofort raus.' },
 
-{ id:'strom', g:'umwelt', t:'Stromunfall', quelle:'27–28', m:'strom',
+{ id:'strom', g:'umwelt', t:'Stromunfall', quelle:'27–28', m:'film:stecker',
   kern:'Erst den Strom abschalten, dann helfen.',
   text:`<p>Strom kann das Herz aus dem Takt bringen, auch noch Stunden später. Deshalb muss jeder Patient zum Arzt, selbst wenn es ihm gut geht. Die Grenze zwischen Nieder- und Hochspannung liegt bei <b>1000 Volt</b>.</p>`,
   tun:[['Eigenschutz','Strom abschalten, bevor du den Patienten berührst.'],['Oberkörper hoch','Dazu Wärmeerhalt.'],['Bodycheck','Auch nach Sturzverletzungen und Strommarken suchen, Wunden versorgen.'],['ABCDE und SAMPLER','Vor allem auf den Herzrhythmus achten.'],['Zum Arzt','Immer, auch ohne Beschwerden.']],
@@ -248,11 +248,11 @@ const KAPITEL = [
   zeichenTitel:'Drei Grade', zeichen:['<b>Grad I:</b> Rötung, Schwellung','<b>Grad II:</b> Blasen','<b>Grad III:</b> Verkohlung'],
   tun:[['Eigenschutz','Du darfst nicht selbst Feuer fangen.'],['Löschen','Löschdecke nur im Liegen. Mit dem Feuerlöscher nie ins Gesicht.'],['Hitze stoppen','Bei Verbrühung die heiße Kleidung ausziehen und abkühlen.'],['Schocklage','Wenn nichts dagegen spricht.'],['Wunden versorgen','Dazu ABCDE und SAMPLER.']],
   geraet:[[O2,'Maske, 8–12 l/min'],[INF,'<b>zwei</b> vorbereiten, zügig infundieren']],
-  extra:`<h2>Die 9er-Regel</h2>{{neuner}}<p>So schätzt du beim Erwachsenen die verbrannte Körperoberfläche (KOF): Kopf 9 %, je Arm 9 %, Rumpf vorn 18 %, Rumpf hinten 18 %, je Bein 18 %, Genitalbereich 1 %. Zusammen 100 %.</p>`,
+  extra:`<h2>Die 9er-Regel</h2>{{neuner}}<ul class="farben"><li class="ko"><b>9 %</b> Kopf</li><li class="ar"><b>9 %</b> je Arm</li><li class="ru"><b>18 %</b> Rumpf vorn</li><li class="ru"><b>18 %</b> Rumpf hinten</li><li class="be"><b>18 %</b> je Bein</li><li class="ge"><b>1 %</b> Genitalbereich</li></ul><p>So schätzt du beim Erwachsenen, wie viel Körperoberfläche (KOF) verbrannt ist.</p>`,
   merke:'Fast alles ist 9 oder 18: Kopf und Arm 9, Bein, Brust mit Bauch und Rücken je 18.',
   hinweis:'Ergänzung: Gekühlt werden nur kleine Flächen mit handwarmem bis kühlem Wasser, kein Eis. Großflächiges Kühlen führt zur Unterkühlung. Eingebrannte Kleidung bleibt auf der Haut.' },
 
-{ id:'kaelte', g:'umwelt', t:'Unterkühlung (Hypothermie)', quelle:'33',
+{ id:'kaelte', g:'umwelt', t:'Unterkühlung (Hypothermie)', quelle:'33', m:'decke',
   kern:'Orientiert: aufwärmen. Eingetrübt: flach liegen lassen und möglichst nicht bewegen.',
   text:`<p>Zuerst zittert der Körper, um Wärme zu erzeugen. Kühlt er weiter aus, hört das Zittern auf, und das Schmerzempfinden verschwindet. Dann wird es lebensgefährlich. Entscheidend ist die Frage: <b>Ist der Patient orientiert und kann sich normal bewegen?</b></p>`,
   zeichen:['Zittern','kalte, blasse Haut','Schmerzen an Händen und Füßen, später keine mehr','träge Pupillen','Bewusstseinseintrübung'],
@@ -260,7 +260,7 @@ const KAPITEL = [
   achtung:'Schwer Unterkühlte nicht aufsetzen oder laufen lassen. Kaltes Blut aus Armen und Beinen strömt sonst zum Herzen und kann es zum Stillstand bringen.',
   merke:'Kein Zittern mehr heißt nicht, dass es besser wird.' },
 
-{ id:'gift', g:'umwelt', t:'Vergiftungen', quelle:'35',
+{ id:'gift', g:'umwelt', t:'Vergiftungen', quelle:'35', m:'gift',
   kern:'Kein Erbrechen auslösen, Giftreste aufheben, Giftnotruf anrufen.',
   text:`<p>Gifte gelangen über Mund, Lunge oder Haut in den Körper. Die Zeichen sind sehr verschieden. Darum zählt vor allem das Drumherum: <b>Was</b> wurde <b>wann</b> und in welcher <b>Menge</b> aufgenommen?</p>`,
   zeichen:['Übelkeit, Erbrechen, Durchfall','Atemnot','Bewusstseinseintrübung','Schockzeichen'],

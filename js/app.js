@@ -61,8 +61,8 @@ function lernen(offen) {
     return `<details class="gruppe karte" name="gruppe" ${g.id === akt ? 'open' : ''}><summary>${motiv(g.id)}<span><b>${g.t}</b><small>${n === l.length ? 'Alles abgeschlossen' : `${n} von ${mz(l.length, 'Kapitel', 'Kapiteln')}`}</small>${balken(n, l.length)}</span>${icon('pfeil')}</summary>
     <ul class="zeilen">${l.map(x => { const da = S.gelesen.includes(x.id), f = fragenVon(x.id), s = sicher(f); return zeile({ h: '#/lernen/' + x.id, t: x.t, d: x === k ? 'Als Nächstes' : da ? `${s} von ${f.length} Fragen sicher` : 'Noch offen', vor: `<i class="kreis ${da ? 'ok' : x === k ? 'dran' : ''}">${da ? icon('haken') : ''}</i>` }); }).join('')}</ul></details>`; }).join('')}`);
 }
-const feld = m => m ? `<div class="feld">${media(m)}</div>` : '';
-const tabelle = t => t ? `<div class="tab"><table><thead><tr>${t.kopf.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map(z => `<tr>${z.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+const feld = (m, t = BILDTEXT[m]) => m ? `<figure class="bild"><div class="feld">${media(m)}</div>${t ? `<figcaption>${t}</figcaption>` : ''}</figure>` : '';
+const tabelle = t => t ? `<div class="tab ${t.kopf.length > 3 ? 'eng' : ''}"><table><thead><tr>${t.kopf.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map(z => `<tr>${z.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
 const box = (t, x, c = '') => x ? `<div class="box ${c}"><b>${t}</b>${x}</div>` : '';
 const fuelle = h => (h || '').replace(/\{\{(.+?)\}\}/g, (_, n) => feld(n));
 const punkte = (t, l) => l ? `<h2>${t}</h2><ul class="punkte">${l.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
@@ -70,7 +70,7 @@ const decke = h => `<div class="deck"><button type="button" class="kn z klein" d
 function lektion(id) {
   const k = KAP[id]; if (!k) return lernen(); const i = KAPITEL.indexOf(k), vor = KAPITEL[i - 1], nach = KAPITEL[i + 1], da = S.gelesen.includes(id), f = fragenVon(id), n = Math.min(5, f.length);
   setze(`<article class="lektion"><a class="pfad" href="#/bereich/${k.g}">${icon('zurueck')}${GRP[k.g].t}</a><h1>${k.t}</h1><p class="kern">${k.kern}</p>
-    ${feld(k.m)}${k.text ? `<h2>${k.titel || 'Was passiert da?'}</h2>${k.text}` : ''}${punkte(k.zeichenTitel || 'So erkennst du es', k.zeichen)}
+    ${feld(k.m, k.mt)}${k.text ? `<h2>${k.titel || 'Was passiert da?'}</h2>${k.text}` : ''}${punkte(k.zeichenTitel || 'So erkennst du es', k.zeichen)}
     ${k.tun ? `<h2>${k.tunTitel || 'Das tust du'}</h2><ol class="ablauf">${k.tun.map(([a, b], x) => `<li${k.marken ? ` data-b="${k.marken[x]}"` : ''}><span><b>${a}</b>${b ? `<br>${b}` : ''}</span></li>`).join('')}</ol>` : ''}
     ${k.geraet ? `<h2>Mit Ausrüstung</h2><dl class="geraet">${k.geraet.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}
     ${box('Achtung', k.achtung, 'rot')}${k.tabelle ? (k.decke ? decke(tabelle(k.tabelle)) : tabelle(k.tabelle)) : ''}${fuelle(k.extra)}

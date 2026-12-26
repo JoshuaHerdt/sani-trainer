@@ -50,13 +50,11 @@ function monitor(o) {
     <path d="M12 102H388M200 102V232M12 168H388" stroke="#24453a"/>` +
     feld(20, 120, 'HF', o.hf, '/min', '#3ddc84') + feld(214, 120, 'RR', o.rr, 'mmHg', '#ff8f7a') + feld(20, 186, 'SpO₂', o.spo2, '%', '#6cc8ff') + feld(214, 186, 'AF', o.af, '/min', '#ffd84d'), 'geraet');
 }
-function auge(x, r, anim) {
-  return `<path d="M${x - 78} 110Q${x} 38 ${x + 78} 110Q${x} 176 ${x - 78} 110Z" fill="#fff" stroke="#26332e" stroke-width="4"/><circle cx="${x}" cy="108" r="36" fill="#5f8f7c"/><circle cx="${x}" cy="108" r="${r}" fill="#0c1210">${anim && !ruhig() ? '<animate attributeName="r" dur="3.6s" repeatCount="indefinite" values="21;21;8;8;21" keyTimes="0;.4;.48;.85;1"/>' : ''}</circle><circle cx="${x + 9}" cy="98" r="4" fill="#fff"/>`;
-}
 const ruhig = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 3D-Bilder ---------- */
 const D3 = n => `media/3d/${n}.webp`;
+const unter = (...l) => `<div class="unter">${l.map(x => `<span>${x}</span>`).join('')}</div>`;
 const bild3d = (n, alt, w = 960, h = 600) => `<img class="d3" src="${D3(n)}" width="${w}" height="${h}" alt="${alt}">`;
 const POSEN = ['flach', 'knie', 'ok30', 'schock', 'klapp', 'sitz', 'seite'], POSE_ALT = '3D-Bild einer gelagerten Person';
 const STAND = { ansprechen: 'Eine Person kniet neben einer liegenden Person und fasst sie an den Schultern', atemkontrolle: 'Eine Person beugt sich dicht über das Gesicht einer liegenden Person', aed: 'Liegende Person von oben, auf der Brust zwei Klebeelektroden mit Kabel zu einem Gerät', tourniquet: 'Liegende Person mit Wunde am Unterschenkel und einem Band am Oberschenkel' };
@@ -66,7 +64,8 @@ const FILME = {
   beatmung: [14, 640, 400, 2800, 'Animation: Eine Person kniet am Kopf einer liegenden Person'], atmung: [14, 640, 356, 5000, 'Animation: Oberkörper einer liegenden Person'],
   krampf: [8, 640, 400, 900, 'Animation: Person am Boden, daneben ein Tisch'], krampfhilfe: [8, 640, 400, 900, 'Animation: Person am Boden, eine zweite Person kniet daneben'],
   ruecken: [10, 480, 600, 1000, 'Animation: Zwei stehende Personen'], oberbauch: [10, 480, 600, 1300, 'Animation: Zwei stehende Personen'],
-  gesicht: [12, 480, 384, 2800, 'Animation: Gesicht einer Person von vorn'], seitenlage: [31, 640, 320, 0, 'Liegende Person in der Seitenlage oder auf dem Weg dorthin']
+  gesicht: [12, 480, 384, 2800, 'Animation: Gesicht einer Person von vorn'],
+  licht: [12, 640, 337, 4600, 'Animation: Eine Lampe leuchtet in ein Auge'], stecker: [12, 640, 400, 3800, 'Animation: Ein Stecker wird aus der Steckdose gezogen'], seitenlage: [31, 640, 320, 0, 'Liegende Person in der Seitenlage oder auf dem Weg dorthin']
 };
 const HALT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="an" d="M9 6v12M15 6v12"/><path class="aus" d="M8 5l11 7-11 7z"/></svg>';
 const film = (n, ms) => { const [, w, h, d, alt] = FILME[n]; return `<div class="film${h > w ? ' hoch' : ''}"><canvas data-film="${n}" data-ms="${ms ?? d}" width="${w}" height="${h}" role="img" aria-label="${alt}"></canvas>${(ms ?? d) === 0 && n === 'seitenlage' ? '' : `<button type="button" class="halt" aria-label="Animation anhalten oder starten">${HALT}</button>`}</div>`; };
@@ -94,17 +93,26 @@ const ZEICHNUNG = {
   neuner: () => svg('0 0 400 350', 'Körper von vorn und hinten mit Prozentangaben der 9er-Regel', `<image href="${D3('neun-v')}" x="20" y="0" width="172.8" height="320"/><image href="${D3('neun-h')}" x="207" y="0" width="172.8" height="320"/>` + pz(106, 42, '9') + pz(106, 114, '18') + pz(59, 128, '9') + pz(153, 128, '9') + pz(86, 214, '18') + pz(127, 214, '18') + pz(106, 166, '1') + pz(293, 114, '18') + `<text class="mt" x="106" y="342" text-anchor="middle">vorn</text><text class="mt" x="293" y="342" text-anchor="middle">hinten</text>`, 'kk'),
   blut: () => karte(mk(200, 98, 292, 'Brust 4–5 l', 'start') + mk(200, 132, 292, 'Bauch 4–7 l', 'start') + mk(206, 160, 292, 'Becken bis 5 l', 'start') + mk(158, 104, 112, 'Oberarm 0,8 l', 'end') + mk(140, 143, 112, 'Unterarm 0,4 l', 'end') + mk(182, 200, 130, 'Oberschenkel 2 l', 'end') + mk(180, 272, 130, 'Unterschenkel 1 l', 'end'), 'Körper mit möglichem Blutverlust je Region'),
   monitor: a => monitor(Object.fromEntries(a.split(',').map(x => x.split('=')))),
-  pupillen: a => { const [l, r] = { eng: [6, 6], weit: [29, 29], aniso: [28, 9], licht: [21, 21] }[a]; return svg('0 0 400 210', 'Zeichnung zweier Augen', `<rect width="400" height="210" rx="12" fill="#e9d3c2"/>` + auge(108, l, a === 'licht') + auge(292, r, a === 'licht')); },
+  pupillen: a => bild3d('auge-' + a, 'Nahaufnahme zweier Augen', 800, 421),
   bz: a => svg('0 0 400 240', `Blutzuckermessgerät zeigt ${a} Milligramm pro Deziliter`, `<rect x="106" y="10" width="188" height="206" rx="34" fill="#24453a"/><rect x="190" y="206" width="20" height="30" fill="#f4f6f5" stroke="#24453a" stroke-width="2"/><rect x="126" y="34" width="148" height="104" rx="8" fill="#d5e3d2"/><text x="200" y="102" font-size="58" font-weight="700" text-anchor="middle" fill="#14221d">${a}</text><text x="200" y="126" font-size="15" text-anchor="middle" fill="#14221d">mg/dl</text><circle cx="200" cy="176" r="18" fill="#ffd84d"/>`),
   aed: () => svg('0 0 400 240', 'Grünes Hinweisschild mit weißen Symbolen', `<rect x="90" y="10" width="220" height="220" rx="8" fill="#008850"/><path d="M192 200C96 138 104 70 148 66c24-2 38 14 44 30 6-16 20-32 44-30 44 4 52 72-44 134Z" fill="#fff"/><path d="M204 80l-34 54h22l-10 42 40-58h-24l14-38Z" fill="#008850"/><path d="M272 34v36M254 52h36" stroke="#fff" stroke-width="12"/>`),
   strom: () => svg('0 0 400 240', 'Gelbes dreieckiges Warnschild mit Blitz', `<path d="M200 22L312 212H88Z" fill="#ffd400" stroke="#111" stroke-width="12" stroke-linejoin="round"/><path d="M214 70L168 138H198L182 180L176 172L180 198L202 184L192 184L230 122H200L222 74Z" fill="#111"/>`),
-  brand: () => svg('0 0 400 200', 'Drei Hautausschnitte: Rötung, Blasen, Verkohlung', ['I', 'II', 'III'].map((g, i) => { const x = 10 + i * 130; return `<rect x="${x}" y="20" width="120" height="120" rx="8" fill="#edc4ab"/>` + [`<circle cx="${x + 60}" cy="80" r="44" fill="#e0655a"/>`, `<circle cx="${x + 60}" cy="80" r="46" fill="#dc5a50"/><g fill="#f7dcb4" stroke="#b9473f" stroke-width="2"><circle cx="${x + 46}" cy="68" r="15"/><circle cx="${x + 78}" cy="84" r="11"/><circle cx="${x + 54}" cy="102" r="8"/></g>`, `<circle cx="${x + 60}" cy="80" r="48" fill="#b9473f"/><path d="M${x + 24} 78q14-34 40-28t32 26q-2 36-34 38t-38-36Z" fill="#241c1a"/>`][i] + `<text class="mt" x="${x + 60}" y="170" text-anchor="middle">Grad ${g}</text>`; }).join('')),
+  decke: () => bild3d('decke', 'Liegende Person, bis zum Hals in eine goldene Rettungsdecke gewickelt'),
+  gift: () => bild3d('gift', 'Flasche mit Totenkopf-Gefahrenzeichen, daneben eine umgekippte Tablettendose', 800, 444),
+  brand: () => bild3d('haut', 'Drei Hautwürfel im Schnitt: gerötet, mit Blasen, verkohlt', 800, 364) + unter('Grad I', 'Grad II', 'Grad III'),
   schmerz: () => svg('0 0 400 190', 'Zahlenleiste von 0 bis 10 und fünf Gesichter', Array.from({ length: 11 }, (_, i) => `<rect x="${13 + i * 34}" y="16" width="34" height="40" fill="hsl(${120 - i * 12} 58% 44%)"/><text x="${30 + i * 34}" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${i}</text>`).join('') +
     [14, 7, 0, -7, -14].map((k, i) => { const x = 48 + i * 76; return `<circle cx="${x}" cy="124" r="29" fill="#ffd84d" stroke="#26332e" stroke-width="3"/><circle cx="${x - 10}" cy="116" r="3.4" fill="#26332e"/><circle cx="${x + 10}" cy="116" r="3.4" fill="#26332e"/><path d="M${x - 13} ${134 - k / 3}q13 ${k} 26 0" fill="none" stroke="#26332e" stroke-width="3" stroke-linecap="round"/>`; }).join('')),
-  lunge: () => svg('0 0 400 240', 'Zeichnung der Lunge mit verengten Bronchien', `<path d="M200 14V92M200 92L150 130M200 92L250 130" class="p2" stroke-width="16"/><path class="lu" d="M180 78C130 70 88 130 86 214C130 226 172 214 182 190Z"/><path class="lu" d="M220 78C270 70 312 130 314 214C270 226 228 214 218 190Z"/><g fill="none" stroke="#c4242b" stroke-width="6" stroke-linecap="round"><path d="M164 122L136 150M150 136L144 178M236 122L264 150M250 136L256 178"/></g>`)
+  lunge: () => bild3d('bronchien', 'Zwei aufgeschnittene Atemwege: links weit offen, rechts fast verschlossen', 800, 400) + unter('gesund', 'bei Asthma')
 };
 function foto(n) { const f = FOTOS[n]; return `<img src="media/${n}.jpg" alt="${f.alt}">`; }
 const quelleHtml = o => `<small class="quelle">Quelle: <a href="${o.u}" target="_blank" rel="noopener">${o.c}</a></small>`;
+
+const BILDTEXT = {
+  'stand:tourniquet': 'Tourniquet: bindet das Bein oberhalb der Wunde ab', schmerz: 'Oben die Zahlenskala, unten die Smiley-Skala', puls: 'Hier tastest du den Puls', 'film:licht': 'Licht an: Beide Pupillen werden eng',
+  'film:krampfhilfe': 'Kopf polstern, Möbel wegrücken, Zeit messen', 'film:gesicht': 'Beim Lächeln hängt ein Mundwinkel', 'film:ruecken': 'Kräftige Schläge zwischen die Schulterblätter', 'film:oberbauch': 'Oberbauchkompression: kräftig nach hinten oben ziehen',
+  'pose:sitz': 'Aufrecht sitzen, Arme auf den Knien abstützen', 'pose:klapp': 'Klappmesserlage: Oberkörper und Beine hoch', 'pose:schock': 'Schocklage: flach liegen, Beine hoch', 'pose:seite': 'Stabile Seitenlage', 'pose:knie': 'Flach liegen, eine Rolle unter den Knien',
+  lunge: 'Atemweg im Schnitt: Bei Asthma ist er eng und verschleimt', blut: 'So viel Blut kann je Region verloren gehen', 'pupillen:aniso': 'Eine Pupille weit, eine eng: Alarmzeichen', brand: 'Haut im Schnitt: Der Schaden reicht von Grad zu Grad tiefer',
+  'film:stecker': 'Zuerst Strom aus, dann erst anfassen', decke: 'Zudecken und auch von unten isolieren', gift: 'Verpackung und Reste aufheben, der Giftnotruf fragt danach', 'foto:pneumothorax': 'Links gesund, rechts zusammengefallen' };
 
 function media(m) {
   if (!m) return '';
